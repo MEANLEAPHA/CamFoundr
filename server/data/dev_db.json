@@ -1,0 +1,494 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "alex_coder",
+      "email": "alex@camfoundr.io",
+      "nickname": "Alex K",
+      "password_hash": "$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW",
+      "avatar_url": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
+      "banner_url": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=80",
+      "profession": "Senior Fullstack Engineer",
+      "work_place": "CamFoundr Core Team",
+      "bio": "Building realtime distributed web tools in Phnom Penh. TypeScript, Go, Redis.",
+      "role": "admin",
+      "is_banned": false,
+      "is_verified": 1,
+      "followers_count": 142,
+      "following_count": 88,
+      "created_at": "2026-10-11T03:39:06.913Z",
+      "post_count": 1,
+      "ban_reason": null
+    },
+    {
+      "id": 2,
+      "username": "sara_dev",
+      "email": "sara@techkh.com",
+      "nickname": "Sara",
+      "password_hash": "$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW",
+      "avatar_url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&auto=format&fit=crop&q=80",
+      "profession": "UI/UX & Frontend Engineer",
+      "work_place": "DesignCraft Studio",
+      "bio": "Crafting beautiful interfaces and developer experiences. Next.js & Tailwind fan.",
+      "role": "user",
+      "is_banned": false,
+      "is_verified": 1,
+      "followers_count": 89,
+      "following_count": 65,
+      "created_at": "2026-10-26T03:39:06.913Z",
+      "post_count": 2,
+      "ban_reason": null
+    },
+    {
+      "id": 3,
+      "username": "founder_sam",
+      "email": "sam@camfoundr.io",
+      "nickname": "Sam P",
+      "password_hash": "$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW",
+      "avatar_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
+      "profession": "Startup Founder & Angel",
+      "work_place": "Cambodia Founders DAO",
+      "bio": "Connecting founders across Southeast Asia. Passionate about AI, fintech, and communities.",
+      "role": "admin",
+      "is_banned": false,
+      "is_verified": 1,
+      "followers_count": 412,
+      "following_count": 120,
+      "created_at": "2026-09-26T03:39:06.913Z",
+      "post_count": 0,
+      "ban_reason": null
+    },
+    {
+      "id": 4,
+      "username": "spammer_bot99",
+      "email": "bot@disposable.biz",
+      "nickname": "Promo Bot",
+      "password_hash": "$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW",
+      "avatar_url": null,
+      "profession": "Marketer",
+      "work_place": null,
+      "bio": "Click my link for 500 free followers!",
+      "role": "user",
+      "is_banned": true,
+      "is_verified": 0,
+      "followers_count": 3,
+      "following_count": 490,
+      "created_at": "2026-11-22T03:39:06.913Z",
+      "post_count": 0,
+      "ban_reason": "Repeated spam marketing links in public comments"
+    },
+    {
+      "id": 5,
+      "username": "rachel_green",
+      "email": "rachel@camfoundr.io",
+      "nickname": "Rachel",
+      "password_hash": "$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW",
+      "avatar_url": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150&auto=format&fit=crop&q=80",
+      "profession": "Lead Product Manager",
+      "work_place": "Innovate KH",
+      "bio": "Focused on user metrics, roadmaps, and community retention loops.",
+      "role": "user",
+      "is_banned": false,
+      "is_verified": 1,
+      "followers_count": 76,
+      "following_count": 54,
+      "created_at": "2026-11-13T03:39:06.913Z",
+      "post_count": 0,
+      "ban_reason": null
+    },
+    {
+      "id": 6,
+      "username": "dararith_ai",
+      "email": "dara@cambodia.ai",
+      "nickname": "Dara",
+      "password_hash": "$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW",
+      "avatar_url": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80",
+      "profession": "AI Research Engineer",
+      "work_place": "AI Lab Phnom Penh",
+      "bio": "Khmer NLP, LLM fine-tuning, and open-source models.",
+      "role": "user",
+      "is_banned": false,
+      "is_verified": 1,
+      "followers_count": 230,
+      "following_count": 140,
+      "created_at": "2026-11-05T03:39:06.913Z",
+      "post_count": 1,
+      "ban_reason": null
+    }
+  ],
+  "blogs": [
+    {
+      "id": 1,
+      "slug": "scalable-realtime-microservices-redis",
+      "title": "Building Scalable Realtime Microservices with Redis & Node.js",
+      "description": "A deep dive into event streams, pub/sub architecture, and distributed state management across clustered servers.",
+      "body": "### Introduction\nModern web applications require low-latency state synchronization across distributed servers. In this article, we cover how Redis streams and Socket.IO integrate to power CamFoundr's real-time messaging pipeline.\n\n### Key Concepts\n- Pub/Sub channels for broadcast events\n- Persistent Redis Streams for offline message rehydration\n- In-memory rate limiting with sliding windows\n\n### Architecture Flow\n1. Clients establish WebSocket connection to node clusters.\n2. Inbound messages publish to Redis channel.\n3. Workers rehydrate state to PostgreSQL asynchronously.\n\n### Benchmark Results\nThroughput improved by over 400% compared to polling-based architectures while reducing database read pressure by 82%.",
+      "image_url": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&auto=format&fit=crop&q=80",
+      "tags": [
+        "redis",
+        "nodejs",
+        "architecture",
+        "scale"
+      ],
+      "read_time": "5 min read",
+      "status": "pending",
+      "author_id": 1,
+      "created_at": "2026-11-25T00:39:06.913Z",
+      "updated_at": "2026-11-25T00:39:06.913Z"
+    },
+    {
+      "id": 2,
+      "slug": "developer-experience-2026",
+      "title": "Why Developer Experience (DX) Matters More Than Ever in 2026",
+      "description": "Exploring DX shifts in modern web tooling, automated testing, and how developer happiness correlates to product velocity.",
+      "body": "Developers are makers. When tooling gets in the way of building, output grinds to a halt. In this post, we discuss how lightweight component workflows and typed API contracts make shipping enjoyable again.\n\n### Core Pillars\n1. Instant feedback loops\n2. Sensible defaults over endless boilerplate\n3. Observability built into the dev server\n\nWhen development feels fast and seamless, product quality naturally follows.",
+      "image_url": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&auto=format&fit=crop&q=80",
+      "tags": [
+        "dx",
+        "webdev",
+        "productivity"
+      ],
+      "read_time": "4 min read",
+      "status": "pending",
+      "author_id": 2,
+      "created_at": "2026-11-24T18:39:06.913Z",
+      "updated_at": "2026-11-24T18:39:06.913Z"
+    },
+    {
+      "id": 3,
+      "slug": "from-zero-to-100k-founders",
+      "title": "From 0 to 100K: Lessons from Launching Our Community Platform",
+      "description": "Tactics, growth loops, and hard lessons from scaling our founder and builder network from day one.",
+      "body": "Building a two-sided platform requires ruthless prioritization. In the early days, you do things that don't scale.\n\n### Lessons Learned\n- Community density beats raw member count\n- Editorial moderation builds high trust\n- Reward quality contributors with spotlight features",
+      "image_url": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&auto=format&fit=crop&q=80",
+      "tags": [
+        "growth",
+        "community",
+        "startups"
+      ],
+      "read_time": "6 min read",
+      "status": "pending",
+      "author_id": 3,
+      "created_at": "2026-11-24T07:39:06.913Z",
+      "updated_at": "2026-11-24T07:39:06.913Z"
+    },
+    {
+      "id": 4,
+      "slug": "mastering-postgresql-indexes",
+      "title": "Mastering PostgreSQL Indexes: B-Tree, GIN, and BRIN Explained",
+      "description": "How choosing the right index type can slash your database query times from 4000ms down to 4ms.",
+      "body": "When tables cross 10 million rows, full table scans kill performance. Understanding index data structures helps backend engineers design optimal schemas.\n\n### Index Selection Guide\n- **B-Tree**: Default, equality and range queries on scalar types\n- **GIN**: Arrays, JSONB documents, full-text search\n- **BRIN**: Naturally sorted time-series data with low storage footprint",
+      "image_url": "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?w=800&auto=format&fit=crop&q=80",
+      "tags": [
+        "database",
+        "postgresql",
+        "performance"
+      ],
+      "read_time": "8 min read",
+      "status": "published",
+      "author_id": 1,
+      "created_at": "2026-11-22T03:39:06.913Z",
+      "updated_at": "2026-11-22T03:39:06.913Z"
+    },
+    {
+      "id": 5,
+      "slug": "web-security-best-practices",
+      "title": "Essential Security Checklists for Next.js and Express Backends",
+      "description": "Practical guide covering CORS configuration, Helmet headers, JWT rotation, and rate-limiting safeguards.",
+      "body": "Security isn't a feature—it's a requirement. This checklist details common misconfigurations and how to remediate them effectively.\n\n### Must-Have Safeguards\n1. Strict origin validation for CORS\n2. Secure HTTP-only cookies for tokens\n3. Sliding window rate limiting on authentication routes",
+      "image_url": "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800&auto=format&fit=crop&q=80",
+      "tags": [
+        "security",
+        "auth",
+        "devops"
+      ],
+      "read_time": "5 min read",
+      "status": "published",
+      "author_id": 6,
+      "created_at": "2026-11-19T03:39:06.913Z",
+      "updated_at": "2026-11-19T03:39:06.913Z"
+    },
+    {
+      "id": 6,
+      "slug": "crypto-airdrop-telegram",
+      "title": "100x Guaranteed Crypto Token Airdrop Launching Tonight",
+      "description": "Join private channel for instant rewards and coin distribution.",
+      "body": "Spam content with external referral links.",
+      "image_url": null,
+      "tags": [
+        "crypto",
+        "airdrop"
+      ],
+      "read_time": "1 min read",
+      "status": "rejected",
+      "author_id": 4,
+      "created_at": "2026-11-23T03:39:06.913Z",
+      "updated_at": "2026-11-23T03:39:06.913Z"
+    }
+  ],
+  "posts": [
+    {
+      "id": 1001,
+      "user_id": 1,
+      "post_type": "content",
+      "content_title": "How we migrated our image pipeline to Cloudflare R2 and saved 90%",
+      "text_body": "AWS S3 egress bills were starting to become painful. We evaluated Cloudflare R2 with standard S3 SDK bindings and achieved zero-egress fees for user media uploads.",
+      "tags": [
+        "cloud",
+        "devops",
+        "storage"
+      ],
+      "is_deleted": 0,
+      "created_at": "2026-11-24T23:39:06.913Z"
+    },
+    {
+      "id": 1002,
+      "user_id": 2,
+      "post_type": "confession",
+      "confession_title": "Burnout as a Solo Founder",
+      "text_body": "I've been working 14 hours a day for 8 months straight. Revenue is growing but health is deteriorating. How do fellow founders manage mental health while keeping the company alive?",
+      "tags": [
+        "founderlife",
+        "wellness",
+        "mentalhealth"
+      ],
+      "is_deleted": 0,
+      "created_at": "2026-11-24T15:39:06.913Z"
+    },
+    {
+      "id": 1003,
+      "user_id": 6,
+      "post_type": "question",
+      "question_title": "Which LLM evaluation framework are you using in production for Agentic workflows?",
+      "text_body": "We are choosing between Ragas, Promptfoo, and TruLens. Looking for advice from teams that run daily regression benchmarks.",
+      "tags": [
+        "ai",
+        "agents",
+        "evaluation"
+      ],
+      "is_deleted": 0,
+      "created_at": "2026-11-24T03:39:06.913Z"
+    },
+    {
+      "id": 1004,
+      "user_id": 2,
+      "post_type": "repost",
+      "content_title": "The evolution of minimalist design systems in modern SaaS",
+      "text_body": "Reposting this insightful article on spacing tokens, typography scales, and micro-interactions for web dashboard interfaces.",
+      "tags": [
+        "design",
+        "uiux"
+      ],
+      "is_deleted": 0,
+      "created_at": "2026-11-23T03:39:06.913Z"
+    },
+    {
+      "id": 1005,
+      "user_id": 4,
+      "post_type": "content",
+      "content_title": "Free giftcards and discount coupons click here now!!",
+      "text_body": "Suspicious spam link containing automated marketing scripts.",
+      "tags": [
+        "promo",
+        "free"
+      ],
+      "is_deleted": 1,
+      "created_at": "2026-11-21T03:39:06.913Z"
+    }
+  ],
+  "gifs": [
+    {
+      "id": 1,
+      "gif_name": "Excited Coding Celebration",
+      "gif_label": "celebration, victory, dev",
+      "gif_url": "https://media.giphy.com/media/26tn33aiTi1jkl6H6/giphy.gif",
+      "gif_type": "reaction",
+      "created_at": "2026-11-25T01:39:06.913Z"
+    },
+    {
+      "id": 2,
+      "gif_name": "Debugging Confusion",
+      "gif_label": "confused, math, thinking",
+      "gif_url": "https://media.giphy.com/media/3o7btPCcdNniyf0ArS/giphy.gif",
+      "gif_type": "meme",
+      "created_at": "2026-11-24T19:39:06.913Z"
+    },
+    {
+      "id": 3,
+      "gif_name": "Thumbs Up Awesome",
+      "gif_label": "agree, thumbsup, nice",
+      "gif_url": "https://media.giphy.com/media/111ebonMs90YLu/giphy.gif",
+      "gif_type": "reaction",
+      "created_at": "2026-11-24T03:39:06.913Z"
+    },
+    {
+      "id": 4,
+      "gif_name": "Mind Blown Galaxy",
+      "gif_label": "mindblown, wow, shock",
+      "gif_url": "https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif",
+      "gif_type": "trending",
+      "created_at": "2026-11-23T03:39:06.913Z"
+    },
+    {
+      "id": 5,
+      "gif_name": "Typing at the Speed of Light",
+      "gif_label": "coding, fast, hacker",
+      "gif_url": "https://media.giphy.com/media/ule4akeEDWA0g/giphy.gif",
+      "gif_type": "reaction",
+      "created_at": "2026-11-22T03:39:06.913Z"
+    },
+    {
+      "id": 6,
+      "gif_name": "Chill Coffee Break",
+      "gif_label": "relax, morning, coffee",
+      "gif_url": "https://media.giphy.com/media/3o85xGocUH8RYoDKKs/giphy.gif",
+      "gif_type": "emotion",
+      "created_at": "2026-11-20T03:39:06.913Z"
+    }
+  ],
+  "events": [
+    {
+      "id": 1,
+      "title": "CamFoundr Tech Builders & AI Summit 2026",
+      "description": "Annual gathering of tech founders, indie builders, and AI engineers across Phnom Penh and regional tech hubs.",
+      "location": "Raintree Innovation Hub, Phnom Penh",
+      "event_date": "2026-11-30T03:39:06.913Z",
+      "end_date": "2026-11-30T09:39:06.913Z",
+      "banner_url": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&auto=format&fit=crop&q=80",
+      "category": "Conference",
+      "status": "upcoming",
+      "capacity": 250,
+      "registered_count": 198,
+      "created_by": 1,
+      "created_at": "2026-11-21T03:39:06.913Z",
+      "updated_at": "2026-11-21T03:39:06.913Z"
+    },
+    {
+      "id": 2,
+      "title": "Weekend Micro-SaaS Hackathon: Zero to MVP in 48 Hours",
+      "description": "Build, launch, and validate a working digital product over the weekend with mentor office hours and sponsor prizes.",
+      "location": "Factory Phnom Penh (Workspace 2)",
+      "event_date": "2026-12-07T03:39:06.913Z",
+      "end_date": "2026-12-09T03:39:06.913Z",
+      "banner_url": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&auto=format&fit=crop&q=80",
+      "category": "Hackathon",
+      "status": "upcoming",
+      "capacity": 80,
+      "registered_count": 64,
+      "created_by": 3,
+      "created_at": "2026-11-17T03:39:06.913Z",
+      "updated_at": "2026-11-17T03:39:06.913Z"
+    },
+    {
+      "id": 3,
+      "title": "Founder Fireside Chat: Scaling From Seed to Series A",
+      "description": "Intimate Q&A with regional venture partners and growth-stage operators sharing candid post-mortem insights.",
+      "location": "Online / Google Meet Virtual Stage",
+      "event_date": "2026-11-27T03:39:06.913Z",
+      "end_date": null,
+      "banner_url": "https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=800&auto=format&fit=crop&q=80",
+      "category": "Webinar",
+      "status": "upcoming",
+      "capacity": 500,
+      "registered_count": 342,
+      "created_by": 1,
+      "created_at": "2026-11-15T03:39:06.913Z",
+      "updated_at": "2026-11-15T03:39:06.913Z"
+    },
+    {
+      "id": 4,
+      "title": "Phnom Penh Developer Coffee & Lightning Demos",
+      "description": "Informal Saturday morning meetup where developers showcase 5-minute side-projects over specialty coffee.",
+      "location": "Brown Coffee Roastery BKK1",
+      "event_date": "2026-11-18T03:39:06.913Z",
+      "end_date": null,
+      "banner_url": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800&auto=format&fit=crop&q=80",
+      "category": "Meetup",
+      "status": "completed",
+      "capacity": 40,
+      "registered_count": 40,
+      "created_by": 2,
+      "created_at": "2026-11-10T03:39:06.913Z",
+      "updated_at": "2026-11-18T03:39:06.913Z"
+    }
+  ],
+  "reports": [
+    {
+      "id": 1,
+      "reporter_id": 1,
+      "post_id": 1005,
+      "report_type": "spam",
+      "reason": "Automated phishing bot posting affiliate scam links across comment sections.",
+      "created_at": "2026-11-24T22:39:06.913Z"
+    },
+    {
+      "id": 2,
+      "reporter_id": 2,
+      "post_id": 1002,
+      "report_type": "general",
+      "reason": "Checking in to ensure user receives wellness resources.",
+      "created_at": "2026-11-24T17:39:06.913Z"
+    }
+  ],
+  "user_bans": [
+    {
+      "id": 1,
+      "user_id": 4,
+      "banned_by": 1,
+      "reason": "Repeated spam marketing links in public comments",
+      "status": "banned",
+      "banned_at": "2026-11-23T03:39:06.913Z",
+      "reviewed_at": null
+    }
+  ],
+  "comments": [
+    {
+      "id": 1,
+      "post_id": 1001,
+      "user_id": 2,
+      "comment_text": "Great write-up! How did you handle pre-signed upload URLs with R2?",
+      "created_at": "2026-11-25T00:39:06.913Z"
+    },
+    {
+      "id": 2,
+      "post_id": 1001,
+      "user_id": 1,
+      "comment_text": "@sara_dev AWS SDK v3 S3Client works seamlessly with R2 endpoint URL and credentials.",
+      "created_at": "2026-11-25T01:39:06.913Z"
+    },
+    {
+      "id": 3,
+      "post_id": 1002,
+      "user_id": 3,
+      "comment_text": "Take a forced 3-day weekend off. The business won't collapse, but you will if you don't recharge.",
+      "created_at": "2026-11-24T17:39:06.913Z"
+    }
+  ],
+  "post_likes": [
+    {
+      "id": 1,
+      "post_id": 1001,
+      "user_id": 2
+    },
+    {
+      "id": 2,
+      "post_id": 1001,
+      "user_id": 3
+    },
+    {
+      "id": 3,
+      "post_id": 1001,
+      "user_id": 5
+    },
+    {
+      "id": 4,
+      "post_id": 1002,
+      "user_id": 1
+    },
+    {
+      "id": 5,
+      "post_id": 1002,
+      "user_id": 3
+    }
+  ]
+}

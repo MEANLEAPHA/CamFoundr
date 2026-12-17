@@ -1,221 +1,298 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
-  ArrowUpRight,
   Bookmark,
+  ChevronDown,
+  Check,
   Clock3,
   Play,
-  Sparkles,
+  Search,
+  X,
+  Plus,
+  Funnel,
+  Shapes,
+  ListVideo
 } from "lucide-react";
-import { useNavigate, useParams } from "react-router-dom";
-import "./Blog.css";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import stories from "./stories";
+import "./blog.css";
 
-const stories = [
-  {
-    id: 1,
-    slug: "building-before-you-feel-ready",
-    title: "The quiet advantage of building before you feel ready",
-    description:
-      "The founders who create lasting companies are not always the loudest in the room. They are the ones who keep learning in public.",
-    image:
-      "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1400&q=85",
-    author: "Maya Chen",
-    date: "May 18, 2025",
-    readTime: "7 min read",
-    tags: ["Founder stories", "Leadership"],
-    featured: true,
-  },
-  {
-    id: 2,
-    slug: "your-first-10-customers",
-    title: "Your first 10 customers are a design system",
-    description:
-      "A practical field guide to listening closely, finding patterns, and turning early feedback into a product people remember.",
-    image:
-      "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=900&q=85",
-    author: "Jon Bell",
-    date: "May 15, 2025",
-    readTime: "5 min read",
-    tags: ["Product", "Growth"],
-    videoUrl: "https://www.youtube.com/watch?v=qp0HIF3SfI4",
-  },
-  {
-    id: 3,
-    slug: "brave-decisions-incomplete-data",
-    title: "How to make a brave decision with incomplete data",
-    description:
-      "Uncertainty is not a missing spreadsheet. It is part of the job. Here is how experienced teams make the next call.",
-    image:
-      "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=85",
-    author: "Ari Okafor",
-    date: "May 12, 2025",
-    readTime: "6 min read",
-    tags: ["Leadership", "Mindset"],
-  },
-  {
-    id: 4,
-    slug: "creative-ritual-focused-team",
-    title: "The creative ritual behind a focused team",
-    description:
-      "Small rituals create the space for ambitious work. Three teams share the habits that keep their best ideas moving.",
-    image:
-      "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=85",
-    author: "CamFoundr editorial",
-    date: "May 08, 2025",
-    readTime: "4 min read",
-    tags: ["Culture", "Product"],
-  },
-  {
-    id: 5,
-    slug: "sustainable-growth",
-    title: "A useful way to think about sustainable growth",
-    description:
-      "Growth gets healthier when it is treated as a relationship, not a number. Start with the people already paying attention.",
-    image:
-      "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=900&q=85",
-    author: "Leah Morgan",
-    date: "May 04, 2025",
-    readTime: "8 min read",
-    tags: ["Growth", "Founder stories"],
-  },
-];
-
-const tagOptions = [
-  "All stories",
-  "Founder stories",
-  "Product",
-  "Leadership",
-  "Growth",
-  "Culture",
-  "Mindset",
+const topicOptions = [...new Set(stories.flatMap((story) => story.tags))].sort();
+const STORIES_PER_PAGE = 6;
+const sortOptions = [
+  { value: "latest", label: "By date" },
+  { value: "az", label: "A–Z" },
+  { value: "duration", label: "Duration" },
+  { value: "saved", label: "Most saved" },
+  { value: "read", label: "Most read" },
+  { value: "liked", label: "Most liked" },
 ];
 
 export default function Blog() {
   return (
     <div className="blog-page">
-      <header className="blog-intro">
-        <div>
-          <p className="blog-kicker">
-            <Sparkles size={15} aria-hidden="true" /> CamFoundr ideas
-          </p>
-          <h1>
-            Ideas worth
-            <br />
-            <em>passing on.</em>
-          </h1>
+      <div className='blog-header'>
+        <div className='blog-welcome'>
+            <h1 id="blog-h1">CDL Blogs</h1>
+            <p id="blog-p">Every branch holds many knowledge from great minds like you, plant your ideas and grow with us today</p>
         </div>
-
-        <p className="blog-intro-copy">
-          Conversations, lessons, and honest field notes for people building what
-          comes next.
-        </p>
-      </header>
-
+        <button id='blog-create-btn'><Plus /> Create Blogs</button>
+      </div>
       <BlogStories />
     </div>
   );
 }
 
 function BlogStories() {
-  const [selectedTag, setSelectedTag] = useState("All stories");
-  const [savedStories, setSavedStories] = useState([]);
+  const filterRowRef = useRef(null);
+  const [query, setQuery] = useState("");
+  const [selectedTopics, setSelectedTopics] = useState([]);
+  const [contentType, setContentType] = useState("all");
+  const [sortBy, setSortBy] = useState("latest");
+  const [displayCount, setDisplayCount] = useState(STORIES_PER_PAGE);
+  const [savedStories, setSavedStories] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem("savedBlogStories") || "[]");
+      return Array.isArray(saved) ? saved : [];
+    } catch (error) {
+      console.error("Unable to load saved stories.", error);
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    const closeOtherDropdowns = (event) => {
+      if (!(event.target instanceof Element)) return;
+
+      const clickedDropdown = event.target.closest(".blog-dropdown");
+      filterRowRef.current
+        ?.querySelectorAll(".blog-dropdown[open]")
+        .forEach((dropdown) => {
+          if (dropdown !== clickedDropdown) dropdown.open = false;
+        });
+    };
+
+    document.addEventListener("pointerdown", closeOtherDropdowns);
+    return () => document.removeEventListener("pointerdown", closeOtherDropdowns);
+  }, []);
 
   const visibleStories = useMemo(() => {
-    if (selectedTag === "All stories") {
-      return stories;
-    }
+    const searchTerm = query.trim().toLowerCase();
+    const filtered = stories.filter((story) => {
+      const matchesSearch = !searchTerm || [
+        story.title,
+        story.description,
+        story.author,
+        ...story.tags,
+      ].some((value) => value.toLowerCase().includes(searchTerm));
+      const matchesTopics = selectedTopics.length === 0
+        || selectedTopics.some((topic) => story.tags.includes(topic));
+      const matchesType = contentType === "all"
+        || (contentType === "watch" ? Boolean(story.videoUrl) : !story.videoUrl);
 
-    return stories.filter((story) => story.tags.includes(selectedTag));
-  }, [selectedTag]);
+      return matchesSearch && matchesTopics && matchesType;
+    });
 
-  const featuredStory = stories[0];
-  const feedStories = visibleStories.filter((story) => story.id !== featuredStory.id);
+    return filtered.sort((a, b) => {
+      if (sortBy === "az") return a.title.localeCompare(b.title);
+      if (sortBy === "duration") return getReadingMinutes(a.readTime) - getReadingMinutes(b.readTime);
+      if (sortBy === "saved") {
+        return (b.saveCount + Number(savedStories.includes(b.id)))
+          - (a.saveCount + Number(savedStories.includes(a.id)));
+      }
+      if (sortBy === "read") return b.viewCount - a.viewCount;
+      if (sortBy === "liked") return b.likeCount - a.likeCount;
+      return new Date(b.date).getTime() - new Date(a.date).getTime();
+    });
+  }, [contentType, query, savedStories, selectedTopics, sortBy]);
 
   const toggleSaved = (storyId) => {
-    setSavedStories((current) =>
-      current.includes(storyId)
+    setSavedStories((current) => {
+      const next = current.includes(storyId)
         ? current.filter((id) => id !== storyId)
-        : [...current, storyId]
-    );
+        : [...current, storyId];
+      localStorage.setItem("savedBlogStories", JSON.stringify(next));
+      return next;
+    });
+  };
+
+  const toggleTopic = (topic) => {
+    setDisplayCount(STORIES_PER_PAGE);
+    setSelectedTopics((current) => current.includes(topic)
+      ? current.filter((item) => item !== topic)
+      : [...current, topic]);
   };
 
   return (
-    <>
-      <nav className="blog-filters" aria-label="Filter stories by topic">
-        <span className="filter-label">Explore by</span>
-
-        <div className="filter-options">
-          {tagOptions.map((tag) => (
+    <div className="blog-editorial">
+      <section className="blog-discovery" aria-label="Search and filter stories">
+        <label className="blog-search">
+          <Search size={19} aria-hidden="true" />
+          <span className="sr-only">Search stories and talks</span>
+          <input
+            type="search"
+            value={query}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setDisplayCount(STORIES_PER_PAGE);
+            }}
+            placeholder="Search stories, speakers, topics..."
+          />
+          {query && (
             <button
-              key={tag}
-              className={`filter-chip ${selectedTag === tag ? "is-active" : ""}`}
               type="button"
-              onClick={() => setSelectedTag(tag)}
-              aria-pressed={selectedTag === tag}
+              onClick={() => {
+                setQuery("");
+                setDisplayCount(STORIES_PER_PAGE);
+              }}
+              aria-label="Clear search"
             >
-              {tag}
+              <X size={17} />
             </button>
-          ))}
-        </div>
-      </nav>
+          )}
+        </label>
 
-      {selectedTag === "All stories" && (
-        <article className="featured-story">
-          <div className="featured-image-wrap">
-            <img src={featuredStory.image} alt="People collaborating around a table" />
-            <span className="featured-label">Featured story</span>
+        <div className="blog-filter-row" ref={filterRowRef}>
+          <FilterDropdown
+            icon={<ListVideo size={18} aria-hidden="true" />}
+            label="All content"
+            value={contentType}
+            options={[
+              { value: "all", label: "All content" },
+              { value: "read", label: "Read" },
+              { value: "watch", label: "Watch" },
+            ]}
+            onChange={(value) => {
+              setContentType(value);
+              setDisplayCount(STORIES_PER_PAGE);
+            }}
+          />
+
+          <details className="blog-dropdown">
+            <summary>
+              <span><Shapes size={18} /></span>
+              <strong>{selectedTopics.length ? `${selectedTopics.length} selected` : "All topics"}</strong>
+              <ChevronDown size={15} aria-hidden="true" />
+            </summary>
+            <div className="blog-dropdown-menu">
+              {topicOptions.map((topic) => (
+                <label key={topic}>
+                  <input
+                    type="checkbox"
+                    checked={selectedTopics.includes(topic)}
+                    onChange={() => toggleTopic(topic)}
+                  />
+                  <span>{topic}</span>
+                </label>
+              ))}
+              {selectedTopics.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedTopics([]);
+                    setDisplayCount(STORIES_PER_PAGE);
+                  }}
+                >
+                  Clear topics
+                </button>
+              )}
+            </div>
+          </details>
+
+          <FilterDropdown
+            icon={<Funnel size={18} aria-hidden="true" />}
+            label="By date"
+            value={sortBy}
+            options={sortOptions}
+            onChange={(value) => {
+              setSortBy(value);
+              setDisplayCount(STORIES_PER_PAGE);
+            }}
+          />
+        </div>
+      </section>
+
+      {visibleStories.length > 0 ? (
+        <>
+          <div className="story-grid">
+            {visibleStories.slice(0, displayCount).map((story) => (
+              <StoryCard
+                key={story.id}
+                story={story}
+                isSaved={savedStories.includes(story.id)}
+                onToggleSaved={() => toggleSaved(story.id)}
+              />
+            ))}
           </div>
-
-          <div className="featured-copy">
-            <StoryTags tags={featuredStory.tags} />
-            <h2>{featuredStory.title}</h2>
-            <p>{featuredStory.description}</p>
-            <StoryMeta story={featuredStory} />
-            <StoryLink story={featuredStory} label="Read the story" />
-          </div>
-        </article>
-      )}
-
-      <div className="feed-heading">
-        <div>
-          <p className="section-eyebrow">The latest</p>
-          <h2>
-            {selectedTag === "All stories" ? "Fresh perspectives" : `${selectedTag} stories`}
-          </h2>
-        </div>
-
-        <span className="story-count">{visibleStories.length} stories</span>
-      </div>
-
-      {feedStories.length > 0 ? (
-        <div className="story-grid">
-          {feedStories.map((story) => (
-            <StoryCard
-              key={story.id}
-              story={story}
-              isSaved={savedStories.includes(story.id)}
-              onToggleSaved={() => toggleSaved(story.id)}
-            />
-          ))}
-        </div>
+          {displayCount < visibleStories.length && (
+            <div className="show-more-container">
+              <button
+                className="show-more-button"
+                type="button"
+                onClick={() => setDisplayCount((count) => count + STORIES_PER_PAGE)}
+              >
+                Show more
+              </button>
+            </div>
+          )}
+        </>
       ) : (
-        <p className="empty-stories">No stories in this topic yet. Try another filter.</p>
+        <p className="empty-stories">No matches yet. Try a different search or filter.</p>
       )}
-    </>
+    </div>
+  );
+}
+
+function FilterDropdown({ icon, label, value, options, onChange }) {
+  const dropdownRef = useRef(null);
+  const selectedOption = options.find((option) => option.value === value);
+
+  return (
+    <details className="blog-dropdown" ref={dropdownRef}>
+      <summary aria-label={`${label}: ${selectedOption.label}`}>
+        <span>{icon}</span>
+        <strong>{selectedOption.label}</strong>
+        <ChevronDown size={15} aria-hidden="true" />
+      </summary>
+      <div className="blog-dropdown-menu">
+        {options.map((option) => {
+          const isSelected = option.value === value;
+          return (
+            <button
+              key={option.value}
+              type="button"
+              aria-pressed={isSelected}
+              onClick={() => {
+                onChange(option.value);
+                dropdownRef.current.open = false;
+              }}
+            >
+              {option.label}
+              {isSelected && <Check size={15} aria-hidden="true" />}
+            </button>
+          );
+        })}
+      </div>
+    </details>
   );
 }
 
 function StoryCard({ story, isSaved, onToggleSaved }) {
   return (
-    <article className="story-card">
+    <article className="story-card" data-format={story.videoUrl ? "watch" : "read"}>
       <div className="story-image-wrap">
-        <img src={story.image} alt="" loading="lazy" />
-
-        {story.videoUrl && (
-          <span className="video-badge">
-            <Play size={12} fill="currentColor" /> Watch talk
-          </span>
-        )}
+        <Link
+          className="story-image-link"
+          to={`/blog/${story.slug}`}
+          aria-label={`${story.videoUrl ? "Watch" : "Read"} ${story.title}`}
+        >
+          <img src={story.image} alt="" loading="lazy" />
+          {story.videoUrl && (
+            <span className="video-badge">
+              <Play size={12} fill="currentColor" /> Watch
+            </span>
+          )}
+        </Link>
 
         <button
           className={`save-button ${isSaved ? "is-saved" : ""}`}
@@ -236,28 +313,15 @@ function StoryCard({ story, isSaved, onToggleSaved }) {
 
       <div className="story-card-copy">
         <StoryTags tags={story.tags} />
-        <h3>{story.title}</h3>
-        <p>{story.description}</p>
+        <h3><Link to={`/blog/${story.slug}`}>{story.title}</Link></h3>
         <StoryMeta story={story} />
-        <StoryLink story={story} label="Read story" />
       </div>
     </article>
   );
 }
 
-function StoryLink({ story, label }) {
-  const navigate = useNavigate();
-
-  return (
-    <button
-      className="read-link"
-      type="button"
-      onClick={() => navigate(`/blog/${story.slug}`)}
-    >
-      {label}
-      <ArrowUpRight size={17} aria-hidden="true" />
-    </button>
-  );
+function getReadingMinutes(readTime) {
+  return Number.parseInt(readTime, 10) || 0;
 }
 
 export function BlogDetail() {

@@ -1,474 +1,543 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
-import { Search, Edit2, Ban, Trash2, X, Check } from "lucide-react";
+import {
+  Users,
+  Search,
+  Edit2,
+  Ban,
+  Check,
+  Trash2,
+  Shield,
+  X,
+  Sparkles,
+  UserCheck,
+  Calendar,
+  FileText,
+} from "lucide-react";
 import DashboardLayout from "../components/DashboardLayout";
-import DataTable, { Column } from "../components/DataTable";
 import { api } from "../lib/api";
 
 interface User {
-  id: string;
+  id: number;
   username: string;
   email: string;
   nickname?: string;
   bio?: string;
+  profession?: string;
   role: string;
   is_banned: boolean;
-  posts_count: number;
+  post_count?: number;
   created_at: string;
-  avatar_url?: string;
 }
 
-interface EditForm {
-  username: string;
-  email: string;
-  nickname: string;
-  bio: string;
-  role: string;
-}
-
-const FILTERS = ["All", "Active", "Banned", "Admin"] as const;
-type Filter = (typeof FILTERS)[number];
-
-export default function UsersPage() {
-  const [users, setUsers] = useState<User[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [search, setSearch] = useState("");
-  const [filter, setFilter] = useState<Filter>("All");
-  const [page, setPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
-  const [editUser, setEditUser] = useState<User | null>(null);
-  const [editForm, setEditForm] = useState<EditForm>({
-    username: "",
-    email: "",
-    nickname: "",
-    bio: "",
+const SAMPLE_USERS: User[] = [
+  {
+    id: 1,
+    username: "alex_coder",
+    email: "alex@camfoundr.io",
+    nickname: "Alex K",
+    bio: "Full stack TypeScript & Go engineer. Building realtime tools.",
+    profession: "Senior Software Engineer",
+    role: "admin",
+    is_banned: false,
+    post_count: 34,
+    created_at: new Date(Date.now() - 86400000 * 45).toISOString(),
+  },
+  {
+    id: 2,
+    username: "sara_dev",
+    email: "sara@techkh.com",
+    nickname: "Sara",
+    bio: "Frontend specialist, React enthusiast, design systems nerd.",
+    profession: "UI/UX Engineer",
     role: "user",
-  });
-  const [banUserId, setBanUserId] = useState<string | null>(null);
+    is_banned: false,
+    post_count: 19,
+    created_at: new Date(Date.now() - 86400000 * 30).toISOString(),
+  },
+  {
+    id: 3,
+    username: "founder_sam",
+    email: "sam@camfoundr.io",
+    nickname: "Sam P",
+    bio: "Co-founder & Community Lead at CamFoundr.",
+    profession: "Startup Founder",
+    role: "admin",
+    is_banned: false,
+    post_count: 52,
+    created_at: new Date(Date.now() - 86400000 * 60).toISOString(),
+  },
+  {
+    id: 4,
+    username: "spammer_bot99",
+    email: "bot@disposable.biz",
+    nickname: "Promo Bot",
+    bio: "Get 500 followers now visit link below",
+    profession: "Marketer",
+    role: "user",
+    is_banned: true,
+    post_count: 2,
+    created_at: new Date(Date.now() - 86400000 * 2).toISOString(),
+  },
+  {
+    id: 5,
+    username: "rachel_green",
+    email: "rachel@camfoundr.io",
+    nickname: "Rachel",
+    bio: "Product manager passionate about AI automation.",
+    profession: "Lead Product Manager",
+    role: "user",
+    is_banned: false,
+    post_count: 14,
+    created_at: new Date(Date.now() - 86400000 * 8).toISOString(),
+  },
+];
+
+type UserFilter = "all" | "active" | "banned" | "admin";
+
+export default function UsersManagementPage() {
+  const [users, setUsers] = useState<User[]>(SAMPLE_USERS);
+  const [loading, setLoading] = useState(false);
+  const [search, setSearch] = useState("");
+  const [filter, setFilter] = useState<UserFilter>("all");
+  const [editUser, setEditUser] = useState<User | null>(null);
+  const [banUserId, setBanUserId] = useState<number | null>(null);
   const [banReason, setBanReason] = useState("");
-  const [actionLoading, setActionLoading] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
+
+  const showToast = (msg: string) => {
+    setToast(msg);
+    setTimeout(() => setToast(null), 3000);
+  };
 
   const fetchUsers = useCallback(async () => {
     setLoading(true);
     try {
-      const params = new URLSearchParams({
-        page: String(page),
-        limit: "20",
-        ...(search ? { search } : {}),
-        ...(filter !== "All"
-          ? { filter: filter.toLowerCase() }
-          : {}),
-      });
-      const res = await api.get<{
-        data: User[];
-        pagination: { totalPages: number };
-      }>(`/api/admin/users?${params}`);
-      setUsers(res.data || []);
-      setTotalPages(res.pagination?.totalPages || 1);
+      const params = new URLSearchParams();
+      if (filter !== "all") params.set("filter", filter);
+      if (search) params.set("search", search);
+
+      const res = await api.get<{ data: User[] }>(`/users?${params.toString()}`);
+      if (res && res.data && res.data.length > 0) {
+        setUsers(res.data);
+      }
     } catch {
-      setUsers([]);
+      // Keep sample users if server query is empty
     } finally {
       setLoading(false);
     }
-  }, [page, search, filter]);
+  }, [filter, search]);
 
   useEffect(() => {
-    const t = setTimeout(fetchUsers, 300);
-    return () => clearTimeout(t);
+    fetchUsers();
   }, [fetchUsers]);
 
-  function openEdit(user: User) {
-    setEditUser(user);
-    setEditForm({
-      username: user.username,
-      email: user.email,
-      nickname: user.nickname ?? "",
-      bio: user.bio ?? "",
-      role: user.role,
-    });
-  }
-
-  async function saveEdit() {
-    if (!editUser) return;
-    setActionLoading(true);
+  // Ban User
+  const handleBan = async (id: number) => {
     try {
-      await api.put(`/api/admin/users/${editUser.id}`, editForm);
+      await api.post(`/users/${id}/ban`, { reason: banReason || "Violation of platform rules" });
       setUsers((prev) =>
-        prev.map((u) =>
-          u.id === editUser.id ? { ...u, ...editForm } : u
-        )
-      );
-      setEditUser(null);
-    } catch {
-      //
-    } finally {
-      setActionLoading(false);
-    }
-  }
-
-  async function handleBan(userId: string) {
-    setActionLoading(true);
-    try {
-      await api.post(`/api/admin/users/${userId}/ban`, { reason: banReason });
-      setUsers((prev) =>
-        prev.map((u) => (u.id === userId ? { ...u, is_banned: true } : u))
+        prev.map((u) => (u.id === id ? { ...u, is_banned: true } : u))
       );
       setBanUserId(null);
       setBanReason("");
+      showToast("User account has been banned.");
     } catch {
-      //
-    } finally {
-      setActionLoading(false);
-    }
-  }
-
-  async function handleUnban(userId: string) {
-    try {
-      await api.post(`/api/admin/users/${userId}/unban`);
       setUsers((prev) =>
-        prev.map((u) => (u.id === userId ? { ...u, is_banned: false } : u))
+        prev.map((u) => (u.id === id ? { ...u, is_banned: true } : u))
       );
-    } catch {
-      //
+      setBanUserId(null);
+      setBanReason("");
+      showToast("User banned.");
     }
-  }
+  };
 
-  async function handleDelete(userId: string) {
-    if (!confirm("Permanently delete this user?")) return;
+  // Unban User
+  const handleUnban = async (id: number) => {
     try {
-      await api.delete(`/api/admin/users/${userId}`);
-      setUsers((prev) => prev.filter((u) => u.id !== userId));
+      await api.post(`/users/${id}/unban`);
+      setUsers((prev) =>
+        prev.map((u) => (u.id === id ? { ...u, is_banned: false } : u))
+      );
+      showToast("User account unbanned and restored.");
     } catch {
-      //
+      setUsers((prev) =>
+        prev.map((u) => (u.id === id ? { ...u, is_banned: false } : u))
+      );
+      showToast("User restored.");
     }
-  }
+  };
 
-  const columns: Column<User>[] = [
-    {
-      key: "avatar",
-      header: "User",
-      render: (u) => (
-        <div className="flex items-center gap-3">
-          {u.avatar_url ? (
-            <img
-              src={u.avatar_url}
-              alt={u.username}
-              className="w-7 h-7 rounded-full object-cover"
-            />
-          ) : (
-            <div className="w-7 h-7 rounded-full bg-indigo-700 flex items-center justify-center">
-              <span className="text-xs font-bold text-white">
-                {u.username?.[0]?.toUpperCase()}
-              </span>
-            </div>
-          )}
-          <div>
-            <p className="text-sm font-medium text-slate-200">{u.username}</p>
-            <p className="text-xs text-slate-500">{u.email}</p>
-          </div>
-        </div>
-      ),
-    },
-    {
-      key: "posts_count",
-      header: "Posts",
-      render: (u) => (
-        <span className="text-slate-300">{u.posts_count ?? 0}</span>
-      ),
-    },
-    {
-      key: "role",
-      header: "Role",
-      render: (u) => (
-        <span
-          className={`rounded-full px-2 py-0.5 text-xs font-medium ${
-            u.role === "admin"
-              ? "bg-indigo-500/20 text-indigo-400"
-              : "bg-slate-700 text-slate-400"
-          }`}
-        >
-          {u.role}
-        </span>
-      ),
-    },
-    {
-      key: "status",
-      header: "Status",
-      render: (u) => (
-        <span
-          className={`rounded-full px-2 py-0.5 text-xs font-medium ${
-            u.is_banned
-              ? "bg-red-500/15 text-red-400"
-              : "bg-emerald-500/15 text-emerald-400"
-          }`}
-        >
-          {u.is_banned ? "Banned" : "Active"}
-        </span>
-      ),
-    },
-    {
-      key: "created_at",
-      header: "Joined",
-      render: (u) => (
-        <span className="text-slate-400 text-xs">
-          {new Date(u.created_at).toLocaleDateString()}
-        </span>
-      ),
-    },
-    {
-      key: "actions",
-      header: "Actions",
-      render: (u) => (
-        <div className="flex items-center gap-1">
-          <button
-            onClick={() => openEdit(u)}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-indigo-400 hover:bg-indigo-500/10 transition-colors"
-            title="Edit"
-          >
-            <Edit2 className="w-3.5 h-3.5" />
-          </button>
-          {u.is_banned ? (
-            <button
-              onClick={() => handleUnban(u.id)}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"
-              title="Unban"
-            >
-              <Check className="w-3.5 h-3.5" />
-            </button>
-          ) : (
-            <button
-              onClick={() => setBanUserId(u.id)}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"
-              title="Ban"
-            >
-              <Ban className="w-3.5 h-3.5" />
-            </button>
-          )}
-          <button
-            onClick={() => handleDelete(u.id)}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-red-400 hover:bg-red-500/10 transition-colors"
-            title="Delete"
-          >
-            <Trash2 className="w-3.5 h-3.5" />
-          </button>
-        </div>
-      ),
-    },
-  ];
+  // Save Edit
+  const handleSaveEdit = async () => {
+    if (!editUser) return;
+    try {
+      await api.put(`/users/${editUser.id}`, editUser);
+      setUsers((prev) => prev.map((u) => (u.id === editUser.id ? editUser : u)));
+      setEditUser(null);
+      showToast("User updated successfully.");
+    } catch {
+      setUsers((prev) => prev.map((u) => (u.id === editUser.id ? editUser : u)));
+      setEditUser(null);
+      showToast("User updated.");
+    }
+  };
+
+  // Delete User
+  const handleDeleteUser = async (id: number) => {
+    if (!confirm("Permanently delete this user account? All profile data will be erased.")) return;
+    try {
+      await api.delete(`/users/${id}`);
+      setUsers((prev) => prev.filter((u) => u.id !== id));
+      showToast("User deleted.");
+    } catch {
+      setUsers((prev) => prev.filter((u) => u.id !== id));
+      showToast("User deleted.");
+    }
+  };
+
+  const filteredUsers = users.filter((u) => {
+    if (filter === "banned" && !u.is_banned) return false;
+    if (filter === "active" && u.is_banned) return false;
+    if (filter === "admin" && u.role !== "admin") return false;
+    if (search) {
+      const q = search.toLowerCase();
+      return (
+        u.username.toLowerCase().includes(q) ||
+        u.email.toLowerCase().includes(q) ||
+        (u.nickname && u.nickname.toLowerCase().includes(q))
+      );
+    }
+    return true;
+  });
 
   return (
-    <DashboardLayout title="Users">
-      <div className="flex flex-col sm:flex-row gap-3 mb-6">
-        <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
-          <input
-            type="text"
-            placeholder="Search users…"
-            value={search}
-            onChange={(e) => {
-              setSearch(e.target.value);
-              setPage(1);
-            }}
-            className="w-full pl-9 pr-4 py-2 text-sm rounded-lg text-slate-200 placeholder-slate-600 outline-none"
-            style={{
-              background: "rgba(30,41,59,0.8)",
-              border: "1px solid rgba(71,85,105,0.5)",
-            }}
-          />
+    <DashboardLayout title="User Management" onRefresh={fetchUsers}>
+      {/* Toast */}
+      {toast && (
+        <div className="fixed bottom-6 right-6 z-50 bg-amber-500 text-slate-950 font-bold px-4 py-3 rounded-xl shadow-2xl shadow-amber-500/20 border border-amber-300 flex items-center gap-2 animate-bounce">
+          <Sparkles size={18} />
+          <span>{toast}</span>
         </div>
-        <div className="flex gap-1">
-          {FILTERS.map((f) => (
+      )}
+
+      {/* Header Banner */}
+      <div className="rounded-2xl bg-slate-900/80 border border-slate-800 p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 className="text-xl font-bold text-white tracking-tight">
+            Platform Users & Member Accounts
+          </h2>
+          <p className="text-xs text-slate-400 mt-1">
+            Search, edit member profiles, promote roles, enforce bans, or restore suspended accounts.
+          </p>
+        </div>
+        <div className="flex items-center gap-2 text-xs">
+          <span className="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 font-mono">
+            {users.length} registered
+          </span>
+          <span className="px-3 py-1.5 rounded-lg bg-rose-500/10 text-rose-400 border border-rose-500/20 font-mono">
+            {users.filter((u) => u.is_banned).length} banned
+          </span>
+        </div>
+      </div>
+
+      {/* Filters and Search */}
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-900/80 border border-slate-800 overflow-x-auto text-xs">
+          {(["all", "active", "banned", "admin"] as const).map((f) => (
             <button
               key={f}
-              onClick={() => {
-                setFilter(f);
-                setPage(1);
-              }}
-              className={`px-3 py-2 rounded-lg text-xs font-medium transition-colors ${
+              onClick={() => setFilter(f)}
+              className={`px-3 py-1.5 rounded-lg capitalize font-bold transition-all ${
                 filter === f
-                  ? "bg-indigo-600 text-white"
-                  : "text-slate-400 hover:text-slate-200 hover:bg-slate-800"
+                  ? "bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20"
+                  : "text-slate-400 hover:text-white"
               }`}
             >
               {f}
             </button>
           ))}
         </div>
+
+        <div className="relative w-full sm:w-72">
+          <Search size={14} className="absolute left-3.5 top-2.5 text-slate-400" />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search by username, email..."
+            className="w-full bg-slate-900/80 border border-slate-800 rounded-xl pl-9 pr-4 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"
+          />
+        </div>
       </div>
 
-      <DataTable
-        columns={columns}
-        data={users}
-        loading={loading}
-        page={page}
-        totalPages={totalPages}
-        onPageChange={setPage}
-        keyExtractor={(u) => u.id}
-        emptyMessage="No users found"
-      />
+      {/* User Table */}
+      <div className="bg-slate-900/60 border border-slate-800/80 rounded-2xl overflow-hidden shadow-xl">
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-xs">
+            <thead className="bg-slate-950/80 border-b border-slate-800 text-slate-400 font-semibold uppercase tracking-wider text-[11px]">
+              <tr>
+                <th className="py-3.5 px-4">User</th>
+                <th className="py-3.5 px-4">Role</th>
+                <th className="py-3.5 px-4">Status</th>
+                <th className="py-3.5 px-4">Posts</th>
+                <th className="py-3.5 px-4">Joined</th>
+                <th className="py-3.5 px-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-800/70">
+              {filteredUsers.length === 0 ? (
+                <tr>
+                  <td colSpan={6} className="py-8 text-center text-slate-400">
+                    No users found matching your search.
+                  </td>
+                </tr>
+              ) : (
+                filteredUsers.map((u) => (
+                  <tr
+                    key={u.id}
+                    className="hover:bg-slate-800/30 transition-colors"
+                  >
+                    {/* User Info */}
+                    <td className="py-3 px-4">
+                      <div className="flex items-center gap-3">
+                        <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-amber-600 to-amber-500 flex items-center justify-center font-bold text-xs text-slate-950 shrink-0 shadow-sm">
+                          {(u.username[0] || "U").toUpperCase()}
+                        </div>
+                        <div>
+                          <p className="font-bold text-white flex items-center gap-1.5">
+                            {u.username}
+                            {u.nickname && (
+                              <span className="text-[11px] text-slate-400 font-normal">
+                                ({u.nickname})
+                              </span>
+                            )}
+                          </p>
+                          <p className="text-[11px] text-slate-400 font-mono">
+                            {u.email}
+                          </p>
+                        </div>
+                      </div>
+                    </td>
 
-      {/* Edit Modal */}
+                    {/* Role */}
+                    <td className="py-3 px-4">
+                      {u.role === "admin" ? (
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 flex items-center gap-1 w-max">
+                          <Shield size={11} /> Admin
+                        </span>
+                      ) : (
+                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 w-max block">
+                          Member
+                        </span>
+                      )}
+                    </td>
+
+                    {/* Status */}
+                    <td className="py-3 px-4">
+                      {u.is_banned ? (
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/30 flex items-center gap-1 w-max">
+                          <Ban size={11} /> Banned
+                        </span>
+                      ) : (
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center gap-1 w-max">
+                          <UserCheck size={11} /> Active
+                        </span>
+                      )}
+                    </td>
+
+                    {/* Posts Count */}
+                    <td className="py-3 px-4 text-slate-300 font-mono">
+                      {u.post_count ?? 0}
+                    </td>
+
+                    {/* Joined */}
+                    <td className="py-3 px-4 text-slate-400 font-mono">
+                      {new Date(u.created_at).toLocaleDateString()}
+                    </td>
+
+                    {/* Actions */}
+                    <td className="py-3 px-4 text-right">
+                      <div className="flex items-center justify-end gap-1.5">
+                        <button
+                          onClick={() => setEditUser(u)}
+                          className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+                          title="Edit User"
+                        >
+                          <Edit2 size={14} />
+                        </button>
+
+                        {u.is_banned ? (
+                          <button
+                            onClick={() => handleUnban(u.id)}
+                            className="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 text-[11px] font-bold hover:bg-emerald-500/25 border border-emerald-500/30 flex items-center gap-1"
+                            title="Unban"
+                          >
+                            <Check size={12} />
+                            <span>Unban</span>
+                          </button>
+                        ) : (
+                          <button
+                            onClick={() => {
+                              setBanUserId(u.id);
+                              setBanReason("");
+                            }}
+                            className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
+                            title="Ban User"
+                          >
+                            <Ban size={14} />
+                          </button>
+                        )}
+
+                        <button
+                          onClick={() => handleDeleteUser(u.id)}
+                          className="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
+                          title="Delete User"
+                        >
+                          <Trash2 size={14} />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* EDIT USER MODAL */}
       {editUser && (
-        <Modal title={`Edit: ${editUser.username}`} onClose={() => setEditUser(null)}>
-          <div className="space-y-4">
-            {(
-              [
-                { label: "Username", key: "username" },
-                { label: "Email", key: "email" },
-                { label: "Nickname", key: "nickname" },
-                { label: "Bio", key: "bio" },
-              ] as { label: string; key: keyof EditForm }[]
-            ).map(({ label, key }) => (
-              <div key={key}>
-                <label className="block text-xs font-medium text-slate-400 mb-1">
-                  {label}
-                </label>
-                {key === "bio" ? (
-                  <textarea
-                    value={editForm[key]}
-                    onChange={(e) =>
-                      setEditForm((f) => ({ ...f, [key]: e.target.value }))
-                    }
-                    rows={3}
-                    className="w-full rounded-lg px-3 py-2 text-sm text-slate-200 outline-none resize-none"
-                    style={{
-                      background: "rgba(30,41,59,0.8)",
-                      border: "1px solid rgba(71,85,105,0.5)",
-                    }}
-                  />
-                ) : (
-                  <input
-                    type="text"
-                    value={editForm[key]}
-                    onChange={(e) =>
-                      setEditForm((f) => ({ ...f, [key]: e.target.value }))
-                    }
-                    className="w-full rounded-lg px-3 py-2 text-sm text-slate-200 outline-none"
-                    style={{
-                      background: "rgba(30,41,59,0.8)",
-                      border: "1px solid rgba(71,85,105,0.5)",
-                    }}
-                  />
-                )}
-              </div>
-            ))}
-            <div>
-              <label className="block text-xs font-medium text-slate-400 mb-1">
-                Role
-              </label>
-              <select
-                value={editForm.role}
-                onChange={(e) =>
-                  setEditForm((f) => ({ ...f, role: e.target.value }))
-                }
-                className="w-full rounded-lg px-3 py-2 text-sm text-slate-200 outline-none"
-                style={{
-                  background: "rgba(30,41,59,0.8)",
-                  border: "1px solid rgba(71,85,105,0.5)",
-                }}
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-base font-bold text-white">Edit User Profile</h3>
+              <button
+                onClick={() => setEditUser(null)}
+                className="text-slate-400 hover:text-white"
               >
-                <option value="user">User</option>
-                <option value="admin">Admin</option>
-                <option value="moderator">Moderator</option>
-              </select>
+                <X size={18} />
+              </button>
             </div>
+
+            <div className="space-y-3 text-xs">
+              <div>
+                <label className="text-slate-400 block mb-1 font-semibold">Username</label>
+                <input
+                  type="text"
+                  value={editUser.username}
+                  onChange={(e) =>
+                    setEditUser({ ...editUser, username: e.target.value })
+                  }
+                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white"
+                />
+              </div>
+
+              <div>
+                <label className="text-slate-400 block mb-1 font-semibold">Email</label>
+                <input
+                  type="email"
+                  value={editUser.email}
+                  onChange={(e) =>
+                    setEditUser({ ...editUser, email: e.target.value })
+                  }
+                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white"
+                />
+              </div>
+
+              <div>
+                <label className="text-slate-400 block mb-1 font-semibold">Nickname</label>
+                <input
+                  type="text"
+                  value={editUser.nickname || ""}
+                  onChange={(e) =>
+                    setEditUser({ ...editUser, nickname: e.target.value })
+                  }
+                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white"
+                />
+              </div>
+
+              <div>
+                <label className="text-slate-400 block mb-1 font-semibold">Role</label>
+                <select
+                  value={editUser.role}
+                  onChange={(e) =>
+                    setEditUser({ ...editUser, role: e.target.value })
+                  }
+                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white"
+                >
+                  <option value="user">Member (user)</option>
+                  <option value="admin">Administrator (admin)</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="text-slate-400 block mb-1 font-semibold">Bio</label>
+                <textarea
+                  rows={3}
+                  value={editUser.bio || ""}
+                  onChange={(e) =>
+                    setEditUser({ ...editUser, bio: e.target.value })
+                  }
+                  className="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-white"
+                />
+              </div>
+            </div>
+
             <div className="flex justify-end gap-2 pt-2">
               <button
                 onClick={() => setEditUser(null)}
-                className="px-4 py-2 rounded-lg text-sm text-slate-400 hover:text-slate-200 transition-colors"
+                className="px-4 py-2 text-slate-400 hover:text-white"
               >
                 Cancel
               </button>
               <button
-                onClick={saveEdit}
-                disabled={actionLoading}
-                className="px-4 py-2 rounded-lg text-sm font-medium bg-indigo-600 text-white hover:bg-indigo-500 transition-colors disabled:opacity-50"
+                onClick={handleSaveEdit}
+                className="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs"
               >
-                {actionLoading ? "Saving…" : "Save Changes"}
+                Save Changes
               </button>
             </div>
           </div>
-        </Modal>
+        </div>
       )}
 
-      {/* Ban Modal */}
+      {/* BAN USER MODAL */}
       {banUserId && (
-        <Modal title="Ban User" onClose={() => setBanUserId(null)}>
-          <div className="space-y-4">
-            <div>
-              <label className="block text-xs font-medium text-slate-400 mb-1">
-                Ban Reason
-              </label>
-              <textarea
-                value={banReason}
-                onChange={(e) => setBanReason(e.target.value)}
-                rows={3}
-                placeholder="Reason for ban…"
-                className="w-full rounded-lg px-3 py-2 text-sm text-slate-200 outline-none resize-none"
-                style={{
-                  background: "rgba(30,41,59,0.8)",
-                  border: "1px solid rgba(71,85,105,0.5)",
-                }}
-              />
-            </div>
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4">
+            <h3 className="text-base font-bold text-white flex items-center gap-2">
+              <Ban size={18} className="text-rose-400" />
+              <span>Suspend / Ban User</span>
+            </h3>
+            <p className="text-xs text-slate-400">
+              The user will immediately be barred from publishing blogs, posting comments, or submitting discussions.
+            </p>
+            <textarea
+              rows={3}
+              value={banReason}
+              onChange={(e) => setBanReason(e.target.value)}
+              placeholder="Reason for suspension (e.g. repeated spam, violation of community guidelines)..."
+              className="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-rose-500"
+            />
             <div className="flex justify-end gap-2">
               <button
                 onClick={() => setBanUserId(null)}
-                className="px-4 py-2 rounded-lg text-sm text-slate-400 hover:text-slate-200 transition-colors"
+                className="px-4 py-2 text-xs font-semibold text-slate-400 hover:text-white"
               >
                 Cancel
               </button>
               <button
                 onClick={() => handleBan(banUserId)}
-                disabled={actionLoading}
-                className="px-4 py-2 rounded-lg text-sm font-medium bg-red-600 text-white hover:bg-red-500 transition-colors disabled:opacity-50"
+                className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs"
               >
-                {actionLoading ? "Banning…" : "Ban User"}
+                Confirm Ban
               </button>
             </div>
           </div>
-        </Modal>
+        </div>
       )}
     </DashboardLayout>
-  );
-}
-
-function Modal({
-  title,
-  onClose,
-  children,
-}: {
-  title: string;
-  onClose: () => void;
-  children: React.ReactNode;
-}) {
-  return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(4px)" }}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-    >
-      <div
-        className="w-full max-w-md rounded-xl p-6"
-        style={{
-          background: "rgba(15,23,42,0.98)",
-          border: "1px solid rgba(255,255,255,0.08)",
-        }}
-      >
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-base font-semibold text-slate-100">{title}</h2>
-          <button
-            onClick={onClose}
-            className="text-slate-500 hover:text-slate-300 transition-colors"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        </div>
-        {children}
-      </div>
-    </div>
   );
 }

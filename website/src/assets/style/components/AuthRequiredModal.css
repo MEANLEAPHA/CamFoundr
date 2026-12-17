@@ -10,7 +10,7 @@
 }
 
 .auth-required-modal {
-  background: whitesmoke;
+  background: #fffdf8;
   padding: 32px;
   border-radius: 12px;
   max-width: 500px;

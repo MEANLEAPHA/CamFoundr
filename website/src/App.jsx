@@ -1,13 +1,13 @@
-import {BrowserRouter, Routes, Route} from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 // Style
-import './assets/style/App.css';
-import './assets/style/Main.css';
-import './assets/style/Section.css';
+import './assets/style/app.css';
+import './assets/style/main.css';
+import './assets/style/section.css';
 
 // Component & Page
 import Home from './page/home/home';
-import Login  from './modules/authentication/login';
+import Login from './modules/authentication/login';
 import Register from './modules/authentication/register';
 import SetupAccount from './modules/authentication/setupAccount';
 import { VerifyEmail } from './modules/authentication/verifyEmail';
@@ -50,114 +50,129 @@ import Search from './util/search';
 import Notification from './modules/notification/notification';
 import Chat from './modules/chat/chat';
 import Ping from './modules/ping/ping';
-import Feed from './modules/feed/Feed';
-import Blog from './modules/blog/Blog';
-import { BlogDetail } from './modules/blog/Blog';
+import Feed from './modules/feed/feed';
+import Blog from './modules/blog/blog';
+import { BlogDetail } from './modules/blog/blog';
+import EventPage from './modules/event/event';
+import Sponsor from './modules/sponsor/sponsor';
 import Team from './modules/team/team';
 import Startup, { StartupDetail } from './modules/startup/startup';
 import Founder, { FounderDetail } from './modules/founder/founder';
+import ScrollIndicator from './components/scrollIndicator';
 import NotFound from './page/notfound/notFound';
 import Layout from './layout/layout';
+import Footer from './layout/footer';
 import Explore from './page/explore/explore';
+import { DebatePage } from './page/navigationPages';
+import FloatingAssistant from './components/FloatingAssistant';
 
-export default function App () {
-    return(
-        <BrowserRouter>
-          <Routes>
-            <Route path='/' element={<Layout/>}>
-             
-              {/* Home & index */}
-              <Route index element={<Home/>} />
-              <Route path='/home' element={<Home/>}></Route>
+export default function App() {
+  return (
+    <BrowserRouter>
+      <ScrollIndicator />
+      <Routes>
+        <Route path='/' element={<Layout />}>
 
-              {/* Feed */}
-              <Route path='feed' element={<Feed />}></Route>
-              <Route path='/aboutpost/:id' element={<AboutPost/>}></Route>
-              <Route path='/answer/:postId/:questionId/:questionType' element={<AnswerQa/>}></Route>
-              <Route path='/comment' element={<Comment/>}></Route>
-              <Route path='/edit/content' element={<EditContentBody/>}></Route>
+          {/* Home & index */}
+          <Route index element={<Home />} />
+          <Route path='/home' element={<Home />}></Route>
 
-              {/* Blog */}
-              <Route path='blog' element={<Blog />}></Route>
-              <Route path='blog/:slug' element={<BlogDetail />}></Route>
+          {/* Feed */}
+          <Route path='/feed' element={<Feed />}></Route>
+          <Route path='/forum' element={<Feed />}></Route>
+          <Route path='/aboutpost/:id' element={<AboutPost />}></Route>
+          <Route path='/answer/:postId/:questionId/:questionType' element={<AnswerQa />}></Route>
+          <Route path='/comment' element={<Comment />}></Route>
+          <Route path='/edit/content' element={<EditContentBody />}></Route>
 
-              {/* Ping */}
-              <Route path='/ping' element={<Ping/>}></Route>
+          {/* Blog */}
+          <Route path='/blog' element={<Blog />}></Route>
+          <Route path='/blog/:slug' element={<BlogDetail />}></Route>
 
-              {/* Brainstorm */}
-              <Route path='/brainstorm' element={<Brainstorm/>}></Route>
+          {/* Ping */}
+          <Route path='/ping' element={<Ping />}></Route>
 
-              {/* Personalization */}
-              <Route path='/account' element={<Account/>}></Route>
-              <Route path='/editaccount' element={<Edit/>}></Route>
-              <Route path='/history' element={<History/>}></Route>
-              <Route path='/favorite' element={<Favorite/>}></Route>
-              <Route path='/like' element={<Like/>}></Route>
-              <Route path='/ownfeed' element={<OwnFeed/>}></Route>
-              <Route path='/connections' element={<Connection/>}></Route>
+          {/* Brainstorm */}
+          <Route path='/brainstorm' element={<Brainstorm />}></Route>
 
-              {/* Explore */}
-              <Route path='/explore' element={<Explore />}></Route>
-              <Route path='/teams' element={<Team />}></Route>
-              <Route path='/startups' element={<Startup />}></Route>
-              <Route path='/startups/:slug' element={<StartupDetail />}></Route>
-              <Route path='/founders' element={<Founder/>}></Route>
-              <Route path='/founders/:slug' element={<FounderDetail/>}></Route>
-              <Route path='/trending' element={<Trending/>}></Route>
-              <Route path='/halloffame' element={<HallOfFame/>}></Route>
-              <Route path='/gif' element={<GifFeed/>}></Route>
-              <Route path='/upload/gif' element={<UploadGif/>}></Route>
-              <Route path='/favorite/gif' element={<FavoritesGif/>}></Route>
+          {/* Personalization */}
+          <Route path='/account' element={<Account />}></Route>
+          <Route path='/editaccount' element={<Edit />}></Route>
+          <Route path='/history' element={<History />}></Route>
+          <Route path='/favorite' element={<Favorite />}></Route>
+          <Route path='/like' element={<Like />}></Route>
+          <Route path='/ownfeed' element={<OwnFeed />}></Route>
+          <Route path='/connections' element={<Connection />}></Route>
 
-              {/* Report & FeedBack */}
-              <Route path='/report-conversation' element={<ReportConversation/>}></Route>
-              <Route path ='/report' element={<ReportComment/>}></Route>
-              <Route path ='/reportPost' element={<ReportPost/>}></Route>
-              <Route path ='/reportUser' element={<ReportUser/>}></Route>
-              <Route path='/reporthistory' element={<ReportHistory/>}></Route> 
-              <Route path='/feedback' element={<FeedbackForm/>}></Route> 
+          {/* Explore */}
+          <Route path='/explore' element={<Explore />}></Route>
+          <Route path='/discover' element={<Explore />}></Route>
+          <Route path='/event' element={<EventPage />}></Route>
+          <Route path='/sponsor' element={<Sponsor />}></Route>
+          <Route path='/arena' element={<DebatePage />}></Route>
+          <Route path='/teams' element={<Team />}></Route>
+          <Route path='/startups' element={<Startup />}></Route>
+          <Route path='/startups/:slug' element={<StartupDetail />}></Route>
+          <Route path='/founders' element={<Founder />}></Route>
+          <Route path='/founders/:slug' element={<FounderDetail />}></Route>
+          <Route path='/trending' element={<Trending />}></Route>
+          <Route path='/halloffame' element={<HallOfFame />}></Route>
+          <Route path='/gif' element={<GifFeed />}></Route>
+          <Route path='/upload/gif' element={<UploadGif />}></Route>
+          <Route path='/favorite/gif' element={<FavoritesGif />}></Route>
 
-              
+          {/* Report & FeedBack */}
+          <Route path='/report-conversation' element={<ReportConversation />}></Route>
+          <Route path='/report' element={<ReportComment />}></Route>
+          <Route path='/reportPost' element={<ReportPost />}></Route>
+          <Route path='/reportUser' element={<ReportUser />}></Route>
+          <Route path='/reporthistory' element={<ReportHistory />}></Route>
+          <Route path='/feedback' element={<FeedbackForm />}></Route>
 
-              {/* Upload*/}
-              <Route path='/create/question' element={<Question/>}></Route>
-              <Route path='/create/confession' element={<Confession/>}></Route>
-              <Route path='/create/content' element={<Content/>}></Route>
 
-              {/* Notification*/}
-              <Route path='/notification' element={<Notification/>}></Route>
-              
-              {/* search */}
-              <Route path='/search' element={<Search />}></Route>
-              <Route path='/searchform' element={<SearchForm/>}></Route>
 
-              {/*chat*/}
-              <Route path='/chat' element={<Chat/>}></Route>
+          {/* Upload*/}
+          <Route path='/create/question' element={<Question />}></Route>
+          <Route path='/create/confession' element={<Confession />}></Route>
+          <Route path='/create/content' element={<Content />}></Route>
 
-            </Route>
+          {/* Notification*/}
+          <Route path='/notification' element={<Notification />}></Route>
 
-            {/* Authentication */}
-            <Route path='/login' element={<Login/>}></Route>
-            <Route path='/register' element={<Register/>}></Route>
-            <Route path='/verifyemail' element={<VerifyEmail/>}></Route>
-            <Route path='/forgetpassword' element={<ForgetPassword/>}></Route>
-            <Route path='/verifyemailforgetpassword' element={<VerifyEmailForgetPassword/>}></Route>
-            <Route path='/newpassword' element={<NewPassword/>}></Route>
-            <Route path='/setupaccount' element={<SetupAccount/>}></Route>
-            <Route path="/oauth-callback" element={<OAuthCallback />} />
+          {/* search */}
+          <Route path='/search' element={<Search />}></Route>
+          <Route path='/searchform' element={<SearchForm />}></Route>
 
-            {/* Not Found 404 */} 
-            <Route path='*' element={<NotFound/>}></Route>
+          {/*chat*/}
+          <Route path='/chat' element={<Chat />}></Route>
 
-            {/* Law firm */}
-            <Route path='/accessibility' element={<Accessibility/>}></Route>
-            <Route path='/camfoundrrule' element={<Rule/>} />
-            <Route path='/privacypolicy' element={<PrivacyPolicy/>}></Route>
-            <Route path='/agreement' element = {<Agreement/>} />
+        </Route>
 
-          </Routes>
-        </BrowserRouter>
-    )
+        {/* Authentication */}
+        <Route path='/login' element={<Login />}></Route>
+        <Route path='/register' element={<Register />}></Route>
+        <Route path='/verifyemail' element={<VerifyEmail />}></Route>
+        <Route path='/forgetpassword' element={<ForgetPassword />}></Route>
+        <Route path='/verifyemailforgetpassword' element={<VerifyEmailForgetPassword />}></Route>
+        <Route path='/newpassword' element={<NewPassword />}></Route>
+        <Route path='/setupaccount' element={<SetupAccount />}></Route>
+        <Route path="/oauth-callback" element={<OAuthCallback />} />
+
+        {/* Not Found 404 */}
+        <Route path='*' element={<NotFound />}></Route>
+
+        {/* Law firm */}
+        <Route path='/accessibility' element={<Accessibility />}></Route>
+        <Route path='/camfoundrrule' element={<Rule />} />
+        <Route path='/cdlrule' element={<Rule />} />
+        <Route path='/privacypolicy' element={<PrivacyPolicy />}></Route>
+        <Route path='/agreement' element={<Agreement />} />
+
+      </Routes>
+      <FloatingAssistant />
+      <Footer />
+    </BrowserRouter>
+  )
 };
 
 

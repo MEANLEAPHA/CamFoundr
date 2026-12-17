@@ -199,7 +199,7 @@
 
 .okay-btn {
   border: 1px solid #d8d8d8;
-  background: #ffffff;
+  background: #fffdf8;
 
   border-radius: 10px;
 
@@ -213,7 +213,7 @@
 }
 
 .okay-btn:hover {
-  background: #f7f7f7;
+  background: #fffdf8;
 }
 
 

@@ -1,9 +1,9 @@
 :root{
-    --background-color:#F3F3EC;
+    --background-color:#fffdf8;
     --primary-color:#fd7648;
     --secondary-color: rgba(107, 107, 107, 0.318);
     --font-color:rgb(0, 0, 0);
-    --back-con:rgb(245, 245, 245);
+    --back-con:#fffdf8;
     --primary-font:monospace;
 }
 .dark-theme{

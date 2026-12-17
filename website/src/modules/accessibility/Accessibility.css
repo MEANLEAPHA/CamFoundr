@@ -6,8 +6,8 @@
   --naha11y-line: rgba(23, 37, 33, 0.13);
   --naha11y-lime: #d6fa68;
   --naha11y-lime-dark: #b6e439;
-  --naha11y-paper: #f5f5ef;
-  --naha11y-white: #fffefa;
+  --naha11y-paper: #fffdf8;
+  --naha11y-white: #fffdf8;
   --naha11y-orange: #fd7648;
 
   min-height: calc(100vh - 60px);
@@ -218,7 +218,7 @@
   width: 23px;
   height: 1px;
   margin: 0 2px;
-  background: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 253, 248, 0.28);
 }
 
 .naha11y-page .naha11y-hero-title {
@@ -298,7 +298,7 @@
 .naha11y-page .naha11y-index-line {
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, var(--naha11y-lime), rgba(255, 255, 255, 0.2));
+  background: linear-gradient(90deg, var(--naha11y-lime), rgba(255, 253, 248, 0.2));
 }
 
 .naha11y-page .naha11y-hero-side {
@@ -874,7 +874,7 @@
   border: 1px solid rgba(255, 255, 255, 0.21);
   border-radius: 5px;
   color: rgba(255, 255, 255, 0.73);
-  background: rgba(255, 255, 255, 0.045);
+  background: rgba(255, 253, 248, 0.045);
   font-size: 10px;
   font-weight: 700;
   cursor: pointer;
@@ -953,7 +953,7 @@
   padding: 2px;
   border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 253, 248, 0.1);
   transition: background 160ms ease, border-color 160ms ease;
 }
 
@@ -961,7 +961,7 @@
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 253, 248, 0.72);
   transition: transform 160ms ease, background 160ms ease;
 }
 
@@ -981,14 +981,14 @@
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 6px;
   color: #27302d;
-  background: #f5f5ef;
+  background: #fffdf8;
   transition: color 180ms ease, background 180ms ease;
 }
 
 .naha11y-page .naha11y-preview.is-high-contrast {
   border-color: #000;
   color: #000;
-  background: #fff;
+  background: #fffdf8;
 }
 
 .naha11y-page .naha11y-preview-label {

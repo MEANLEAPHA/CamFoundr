@@ -1,6 +1,6 @@
 // import React
 import React,{ useState, useEffect } from 'react';
-import {Outlet} from 'react-router-dom';
+import { Outlet } from 'react-router-dom';
 import { Toaster } from "react-hot-toast";
 
 // Socket
@@ -12,11 +12,10 @@ import api from '../api/axiosInstance';
 // AuthContext
 import { useAuth } from '../context/authContext';
 
-import Aside from './aside';
 import Header from './header'; 
 export default  function Layout () {
 
-  const { user, token, loading, logout } = useAuth();
+  const { user, token } = useAuth();
   const [onlineUsers, setOnlineUsers] = useState([]);
 
   // SOCKET
@@ -64,23 +63,6 @@ export default  function Layout () {
     handleTrackLogin();
   }, [token]);
 
-  // ASIDE
-  const [showMaxAside, setMaxAside] = useState(() => {
-    return localStorage.getItem("maxAside") === "true";
-  });
-
-  useEffect(() => {
-    localStorage.setItem(
-      "maxAside",
-      showMaxAside
-    );
-  }, [showMaxAside]);
-
-  const toggleAside = () => {
-    setMaxAside(prev => !prev);
-  };
-
-
   // THEME
   const [darkMode, setDarkMode] = useState(() => {
     return localStorage.getItem("darkMode") === "true";
@@ -116,11 +98,11 @@ export default  function Layout () {
   
   return (
     <>
-      <Header onToggleAside={toggleAside} onToggleTheme={toggleTheme} currentTheme={darkMode} />
+      <Header onToggleTheme={toggleTheme} currentTheme={darkMode} />
       <Toaster position="top-right" 
                toastOptions={{
                   style: {
-                    background: darkMode ? "#1f1f1f" : "#ffffff",
+                    background: darkMode ? "#1f1f1f" : "#fffdf8",
                     color: darkMode ? "#ffffff" : "#1f1f1f",
                   },
                }}
@@ -129,7 +111,6 @@ export default  function Layout () {
                     filter: isBlocked ? "blur(4px)" : "none",
                     userSelect: isBlocked ? "none" : "auto",}}> */}
         <main >
-        <Aside append={showMaxAside} />
         <section>
           <Outlet
             context={{

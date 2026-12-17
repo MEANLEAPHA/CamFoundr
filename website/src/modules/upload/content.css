@@ -1,16 +1,16 @@
 @import url('https://fonts.googleapis.com/css2?family=Blinker:wght@100;200;300;400;600;700;800;900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 :root{
-    --background-color:#F3F3EC;
+    --background-color:#fffdf8;
     --primary-color:#fd7648;
     --secondary-color: rgba(107, 107, 107, 0.318);
     --font-color:rgb(0, 0, 0);
-    --back-con:rgba(255, 255, 255, 0.6);
+    --back-con:rgba(255, 253, 248, 0.6);
     --primary-font:monospace;
 
     --btn-create:rgb(6, 208, 6);
     --btn-primary: rgb(15, 177, 241);
     --btn-delete: red;
-    --btn-secondary:rgba(255, 255, 255, 0.6);
+    --btn-secondary:rgba(255, 253, 248, 0.6);
 }
 
 .dark-theme{

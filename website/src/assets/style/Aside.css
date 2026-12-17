@@ -1,222 +1,266 @@
 /* Font style */
 @import url('https://fonts.googleapis.com/css2?family=Irish+Grover&family=Schoolbell&display=swap');
 
-
-:root{
+:root {
     /* Primary */
-    --background-color:#F3F3EC;
-    --primary-color:red;
-    --secondary-color: rgba(107, 107, 107, 0.318);
-    --font-color:rgb(0, 0, 0);
-    --back-con:rgb(245, 245, 245);
-    --primary-font:monospace;
-}
-.dark-theme{
-    /* Primary */
-    --background-color:#0F172A;
-    --primary-color:red;
-    --secondary-color: rgba(220, 220, 220, 0.318);
-    --font-color:rgb(255, 255, 255);
-    --back-con:rgb(40, 40, 40);
+    --background-color: #fffdf8;
+    --primary-color: #ef4444;
+    --secondary-color: rgba(107, 107, 107, 0.2);
+    --font-color: rgb(0, 0, 0);
+    --back-con: rgba(0, 0, 0, 0.05);
+    --primary-font: monospace;
+    --header-height: 56px;
 }
 
-aside{
-    height: calc(100vh - 50px);
+.dark-theme {
+    /* Primary */
+    --background-color: #0F172A;
+    --primary-color: #ef4444;
+    --secondary-color: rgba(220, 220, 220, 0.15);
+    --font-color: rgb(255, 255, 255);
+    --back-con: rgba(255, 253, 248, 0.07);
+}
+
+aside {
+    height: calc(100vh - var(--header-height));
     margin: 0;
     padding: 0;
     position: sticky;
-    top: 50px;
+    top: var(--header-height);
     border-right: 1px solid var(--secondary-color);
     z-index: 20;
+    background-color: var(--background-color);
 }
 
-.max-aside{
+.max-aside {
     width: 18%;  
 }
 
-.min-aside{
+.min-aside {
     width: 4.5%;
 }
 
-.max-ul, .min-ul{
+.max-ul, .min-ul {
     width: 100%;
     margin: 0;
-    padding: 0;
+    padding: 10px 8px 24px 8px;
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 0px;
-    padding-top: 10px;
+    gap: 4px;
     height: 100%;
     overflow-y: auto;
     overflow-x: hidden;
-    scrollbar-width: none;
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
     scroll-behavior: smooth;
 }
 
-.min-ul{
-    justify-content: start;
+.max-ul:hover {
+    scrollbar-color: var(--secondary-color) transparent;
 }
 
-.btn-col{
+.min-ul {
+    justify-content: flex-start;
+    padding: 10px 4px;
+}
+
+.btn-col {
     position: absolute;
     top: 50%;
-    right: -20px;
+    right: -18px;
     border-radius: 50%;
-   border: none;
-    background: none;
-    width: 40px;
-    height: 40px;
-    cursor: pointer;
-    z-index: 10;
-}
-.CP-icon{
+    border: 1px solid var(--secondary-color);
     background: var(--background-color);
-    width: 30px;
-    height: 30px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 30;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-col:hover {
+    transform: scale(1.08);
+}
+
+.CP-icon {
+    width: 22px;
+    height: 22px;
     color: var(--font-color);
 }
-/* Show in Firefox on hover */
-.max-ul:hover{
-    scrollbar-width: thin;
-    scrollbar-color: var(--secondary-color) var(--background-color);
+
+/* Scrollbars */
+.max-ul::-webkit-scrollbar,
+.min-ul::-webkit-scrollbar {
+    width: 4px;
 }
 
-/* Hide by default */
-.max-ul::-webkit-scrollbar {
-    width: 0px;
+.max-ul::-webkit-scrollbar-track,
+.min-ul::-webkit-scrollbar-track {
+    background: transparent;
 }
 
-/* Show when hover */
-.max-ul:hover::-webkit-scrollbar {
-    width: 1px;
-}
-
-.max-ul:hover::-webkit-scrollbar-track {
-    background: var(--background-color);
-}
-
-.max-ul:hover::-webkit-scrollbar-thumb {
-    background: var(--primary-color);
+.max-ul::-webkit-scrollbar-thumb,
+.min-ul::-webkit-scrollbar-thumb {
+    background: transparent;
     border-radius: 4px;
 }
 
-.max-li{
+.max-ul:hover::-webkit-scrollbar-thumb {
+    background: var(--secondary-color);
+}
+
+.max-li {
     list-style: none;
+    width: 100%;
 }
 
-.max-li button{
-    background:none;
+.max-li button {
+    background: transparent;
     color: var(--font-color);
-    margin: 0;
-    width: 95%;
+    margin: 1px 0;
+    width: 100%;
+    box-sizing: border-box;
     height: auto;
-    border: none;
+    border: 1.5px solid transparent;
     display: flex;
-    gap: 15px;
-    padding: 8px 22px 8px 22px;
+    gap: 14px;
+    padding: 8px 16px;
     align-items: center;
-    font-family: sans-serif;
+    font-family: inherit;
     cursor: pointer;
-    border-radius: 10px;
-    transition: color 0.5s ease, 
-                background 0.5s ease, 
-                padding-left 0.5s ease 0.5s, 
-                transform 0.5s ease 0.5s;
-} 
-
-.max-li .btn-home{
-    margin-top: 5px;
+    border-radius: 12px;
+    text-align: left;
+    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 
-.max-li button label{
+.max-li .btn-home {
+    margin-top: 2px;
+}
+
+.max-li button label {
     color: var(--font-color);
-    font-size: 16px;
+    font-size: 15px;
     margin: 0;
-    font-weight: 510;
-    transition: color 0.5s ease, 
-   
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.18s ease;
 }
 
-.max-li button:hover{
-    color: red;
-    padding-left:28px ;
+/* Hover state for normal links */
+.max-li button:not(.active-aside-btn):hover {
+    color: var(--primary-color);
     background: var(--back-con);
-    transform: scale(0.9);
 }
 
-.max-li button:hover label{
-    color: red;
+.max-li button:not(.active-aside-btn):hover label {
+    color: var(--primary-color);
 }
 
- .btn-hall-of-fame{
-  transform: scale(0.9);
+.max-li button:not(.active-aside-btn):hover svg,
+.max-li button:not(.active-aside-btn):hover .icon-aside {
+    color: var(--primary-color);
+    stroke: var(--primary-color);
 }
 
- .btn-hall-of-fame::before{
-    content: "";
-    position: absolute;
-    inset: 0;
-    padding: 3px; /* border thickness */
-    background: linear-gradient(270deg, var(--background-color), red, var(--background-color), red);
-    background-size: 400% 400%;
-    -webkit-mask: 
-        linear-gradient(#fff 0 0) content-box, 
-        linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-            mask-composite: exclude;
-    animation: borderGradient 7s linear infinite;
-    z-index: -1;
-    border-radius: 10px;
+/* ==========================================================================
+   ACTIVE LINK HIGHLIGHT (Aligns with current URL)
+   ========================================================================== */
+.max-li button.active-aside-btn {
+    color: var(--primary-color) !important;
+    background: rgba(239, 68, 68, 0.08) !important;
+    border: 1.5px solid var(--primary-color) !important;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.12);
 }
 
-@keyframes borderGradient {
-    0%   { background-position: 0% 50%; }
-    25%  { background-position: 50% 0%; }
-    50%  { background-position: 100% 50%; }
-    75%  { background-position: 50% 100%; }
-    100% { background-position: 0% 50%; }
+.max-li button.active-aside-btn label {
+    color: var(--primary-color) !important;
+    font-weight: 600;
 }
 
-.icon-col{
+.max-li button.active-aside-btn svg,
+.max-li button.active-aside-btn .icon-aside {
+    color: var(--primary-color) !important;
+    stroke: var(--primary-color) !important;
+}
+
+/* Dark mode active state */
+.dark-theme .max-li button.active-aside-btn {
+    background: rgba(239, 68, 68, 0.16) !important;
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 2px 10px rgba(239, 68, 68, 0.25);
+}
+
+/* Hall of Fame special styling */
+.btn-hall-of-fame {
+    position: relative;
+}
+
+
+
+.icon-col {
     color: var(--font-color);
     font-size: larger;
 }
 
-.aside-hr{
-    align-items: start;
-    text-align: start;
-    margin-left: 13px; 
-    width: 84%;
-    border: 1px var(--secondary-color) solid;
-    opacity: 0.3;
+.aside-hr {
+    margin: 8px 12px;
+    width: auto;
+    border: none;
+    border-top: 1px solid var(--secondary-color);
+    opacity: 0.6;
 }
 
-.label-li{
+.label-li {
     color: var(--font-color);
-    font-family: 'Roboto', sans-serif;
-    margin-left: 20px;
-    margin-top: 10px;
-    margin-bottom: 5px;
-    opacity: 0.5;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 8px 16px 4px 16px;
+    margin: 0;
+    opacity: 0.55;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    user-select: none;
+    transition: opacity 0.18s ease;
 }
 
-.icon-aside{
+.label-li:hover {
     opacity: 0.9;
-    width: 18px; 
 }
 
-.sub-icon{
+.label-icon-aside {
+    width: 16px;
+    height: 16px;
+}
+
+.icon-aside {
+    opacity: 0.9;
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    transition: stroke 0.18s ease, color 0.18s ease;
+}
+
+.sub-icon {
     width: 20px;
     height: 20px;
     opacity: 0.9;   
 }
 
-.sub-icon-logo{
+.sub-icon-logo {
     width: 23px;
     height: 23px;
 }
 
-#gossip-label{
+#gossip-label {
     font-family: "Schoolbell", cursive;
     font-size: 15px;
     font-weight: bold;
@@ -224,8 +268,8 @@ aside{
 
 .chat-aside-badge {
     position: absolute;
-    top: 12px!important;
-    right: 10px !important;
+    top: 10px !important;
+    right: 12px !important;
     min-width: 18px;
     height: 18px;
     padding: 0 5px;
@@ -240,85 +284,168 @@ aside{
     z-index: 5;
 }
 
-.nav-item{
-    display:flex;
+/* ==========================================================================
+   MIN ASIDE (Collapsed desktop view)
+   ========================================================================== */
+.nav-item {
+    display: flex;
     align-items: center;
-    justify-content:center;
+    justify-content: center;
     list-style: none;
     background: none;
     position: relative;
+    width: 100%;
 }
 
-.nav-item button{
-    background:none;
+.nav-item button {
+    background: none;
     color: var(--font-color);
     width: 100%;
-    padding: 15px 10px;
+    padding: 12px 0;
     border-radius: 10px;
-    border: none;
+    border: 1.5px solid transparent;
     display: flex;
     position: relative;
     cursor: pointer;
     justify-content: center;
-    transition: color 0.5s ease, 
-                background 0.5s ease, 
-                margin-left 0.5s ease 0.5s,
-                transform 0.5s ease 0.5s;
-                
-}
-
-.nav-item:hover button{
-    background-color: var(--back-con);
-    transform: scale(0.9);
-    color: red;
-}
-
-.label-li{
-    display: flex;
     align-items: center;
-    gap: 5px;
+    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 
-.label-icon-aside{
-    width: 20px;
+.nav-item:hover button:not(.active-aside-btn) {
+    background-color: var(--back-con);
+    color: var(--primary-color);
 }
 
-@media screen and (max-width:1200px){
-    .max-aside{
-        width: 30%; 
-        position: fixed; 
-        z-index: 1000;
-        height:calc(100vh - 50px);
-        background-color: var(--background-color);
-        top: 50px;
-        left: 0;
+.nav-item:hover button:not(.active-aside-btn) svg {
+    color: var(--primary-color);
+    stroke: var(--primary-color);
+}
+
+.nav-item button.active-aside-btn {
+    color: var(--primary-color) !important;
+    background: rgba(239, 68, 68, 0.08) !important;
+    border-color: var(--primary-color) !important;
+}
+
+.nav-item button.active-aside-btn svg {
+    color: var(--primary-color) !important;
+    stroke: var(--primary-color) !important;
+}
+
+.dark-theme .nav-item button.active-aside-btn {
+    background: rgba(239, 68, 68, 0.16) !important;
+}
+
+/* ==========================================================================
+   MOBILE BACKDROP OVERLAY & RESPONSIVE DRAWER
+   ========================================================================== */
+.aside-mobile-overlay {
+    position: fixed;
+    top: var(--header-height, 56px);
+    left: 0;
+    width: 100vw;
+    height: calc(100vh - var(--header-height, 56px));
+    height: calc(100dvh - var(--header-height, 56px));
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    z-index: 999;
+    animation: asideOverlayFade 0.2s ease-out forwards;
+}
+
+@keyframes asideOverlayFade {
+    from {
+        opacity: 0;
     }
-    .nav-item{
-        background: none;
+    to {
+        opacity: 1;
     }
-    .min-aside{
+}
+
+.max-aside.mobile-aside-drawer,
+aside.mobile-aside-drawer {
+    position: fixed !important;
+    top: var(--header-height, 56px) !important;
+    left: 0 !important;
+    width: 75% !important;
+    max-width: 320px !important;
+    min-width: 260px !important;
+    height: calc(100vh - var(--header-height, 56px)) !important;
+    height: calc(100dvh - var(--header-height, 56px)) !important;
+    background-color: var(--background-color) !important;
+    z-index: 1000 !important;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.25) !important;
+    border-right: 1px solid var(--secondary-color) !important;
+    display: block !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    animation: asideDrawerSlideIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+}
+
+@keyframes asideDrawerSlideIn {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+@media screen and (max-width: 1200px) {
+    .max-aside:not(.mobile-aside-drawer) {
+        width: 25%;
+    }
+    .min-aside {
         width: 6%;
     }
-    .nav-item:hover button{
-        margin-left: 0px;
-    }
 }
 
-@media screen and (max-width:1000px){
-    .min-aside{
+@media screen and (max-width: 1000px) {
+    .max-aside:not(.mobile-aside-drawer) {
+        width: 28%;
+    }
+    .min-aside {
         width: 7%;
     }
-    .nav-item{
-        background: none;
+}
+
+@media screen and (max-width: 768px) {
+    .aside-mobile-overlay {
+        top: 52px !important;
+        height: calc(100vh - 52px) !important;
+        height: calc(100dvh - 52px) !important;
     }
-    .nav-item:hover button{
-        margin-left: 0px;
+    .max-aside.mobile-aside-drawer,
+    aside.mobile-aside-drawer {
+        top: 52px !important;
+        height: calc(100vh - 52px) !important;
+        height: calc(100dvh - 52px) !important;
     }
 }
 
-@media screen and (max-width:768px) {
-    .max-aside{
-        width: 70%; 
-        
-    }
+
+
+
+/* .btn-hall-of-fame:not(.active-aside-btn)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 2px;
+    background: linear-gradient(270deg, transparent, rgba(239, 68, 68, 0.6), transparent, rgba(239, 68, 68, 0.6));
+    background-size: 400% 400%;
+    -webkit-mask: 
+        linear-gradient(#fff 0 0) content-box, 
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: borderGradient 6s linear infinite;
+    z-index: -1;
+    border-radius: 12px;
 }
+
+@keyframes borderGradient {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+} */

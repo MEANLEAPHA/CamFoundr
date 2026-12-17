@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Bona+Nova:ital,wght@0,400;0,700;1,400&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Libertinus+Keyboard&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Orbitron:wght@400..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Space+Grotesk:wght@300..700&display=swap');
 :root{
     /* Primary */
-    --background-color:#F3F3EC;
+    --background-color:#fffdf8;
 
     --heading-font-text: "Josefin Sans", sans-serif;
     --body-font-text: "Roboto", sans-serif ;
@@ -12,14 +12,14 @@
     --link-text-color: #1A73E8;
 
     /* Container & Surface */
-    --surface-color: #FFFFFF;       
+    --surface-color: #fffdf8;       
     --border-color: #E2E8F0;       
     --box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.15), 0 1px 2px -1px rgba(0, 0, 0, 0.15); 
 
     --primary-color:#f1ad20;
     --secondary-color: rgba(107, 107, 107, 0.318);
     --font-color:rgb(0, 0, 0);
-    --back-con:rgb(245, 245, 245);
+    --back-con:#fffdf8;
     --primary-font:monospace;
 }
 .dark-theme{

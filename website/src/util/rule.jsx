@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { Menu } from "antd";
 import {
   SafetyOutlined,
   MessageOutlined,
@@ -8,13 +7,22 @@ import {
   GlobalOutlined,
   HeartOutlined,
 } from "@ant-design/icons";
-import {  BadgeAlert} from 'lucide-react';
+import { BadgeAlert, ChevronDown } from "lucide-react";
+import "./ruleAccordion.css";
 
 export default function Rule({ setRule = "question" }) {
-  const [current, setCurrent] = useState("1");
+  const [openKeys, setOpenKeys] = useState(() => new Set(["sub2"]));
 
-  const onClick = (e) => {
-    setCurrent(e.key);
+  const toggleSection = (key, isOpen) => {
+    setOpenKeys((previous) => {
+      const next = new Set(previous);
+      if (isOpen) {
+        next.add(key);
+      } else {
+        next.delete(key);
+      }
+      return next;
+    });
   };
 
   const getItems = () => {
@@ -23,6 +31,8 @@ export default function Rule({ setRule = "question" }) {
         return contentItems;
       case "confession":
         return confessionItems;
+      case "forum":
+        return forumRule;
       case "question":
         return questionItems;
       case "question Comment":
@@ -32,29 +42,45 @@ export default function Rule({ setRule = "question" }) {
       case "confession Comment":
         return confessionCommentItems;
       default:
-        return questionItems;
+        return forumRule;
     }
   };
 
   return (
-    <>
+    <div className="rule-accordion">
       <p className="rule-title">{setRule.slice(0, 1).toUpperCase() + setRule.slice(1)} Rule</p>
-      <Menu
-        onClick={onClick}
-        style={{ width: "100%" }}
-        defaultOpenKeys={["sub2"]}
-        selectedKeys={[current]}
-        mode="inline"
-        items={getItems()}
-      />
+      <div className="rule-accordion__list">
+        {getItems().map((item) => (
+          <details
+            className="rule-accordion__item"
+            key={item.key}
+            open={openKeys.has(item.key)}
+            onToggle={(event) => toggleSection(item.key, event.currentTarget.open)}
+          >
+            <summary className="rule-accordion__summary">
+              <span className="rule-accordion__icon" aria-hidden="true">
+                {item.icon}
+              </span>
+              <span className="rule-accordion__label">{item.label}</span>
+              <ChevronDown className="rule-accordion__chevron" aria-hidden="true" />
+            </summary>
+            <div className="rule-accordion__content">
+              {item.children.map((child) => (
+                <div className="rule-accordion__rule" key={child.key}>
+                  {child.label}
+                </div>
+              ))}
+            </div>
+          </details>
+        ))}
+      </div>
       {
-        setRule !== 'question Comment' && setRule !== 'content Comment' && setRule !== 'confession Comment' &&
+        setRule !== 'question Comment' && setRule !== 'content Comment' && setRule !== 'confession Comment' && setRule !== 'forum' &&
         <div className='rule-agree-div'>
           <p className="rule-agree"><BadgeAlert style={{width:'15px',height: '15px', float:'left'}}/>:  By posting, you agree to help keep the platform safe, useful, and enjoyable for everyone. Happy Posting</p>
       </div>
       }
-      
-    </>
+    </div>
   );
 }
 
@@ -645,6 +671,159 @@ const confessionCommentItems = [
         label: (
           <span style={textStyle}>
             No mockery or hostility toward confessions. Report serious issues instead of piling on.
+          </span>
+        ),
+        disabled: true,
+      },
+    ],
+  },
+];
+
+const forumRule = [
+  {
+    key: "sub1",
+    label: "Be Respectful",
+    icon: <HeartOutlined />,
+    children: [
+      {
+        key: "1",
+        label: (
+          <span style={textStyle}>
+            Treat other members with respect. Harassment, hate speech, threats, personal attacks, and targeted bullying are not allowed.
+          </span>
+        ),
+        disabled: true,
+      },
+      {
+        key: "2",
+        label: (
+          <span style={textStyle}>
+            Debate ideas constructively and disagree without attacking the person who shared them.
+          </span>
+        ),
+        disabled: true,
+      },
+    ],
+  },
+  {
+    key: "sub2",
+    label: "Stay On Topic",
+    icon: <MessageOutlined />,
+    children: [
+      {
+        key: "3",
+        label: (
+          <span style={textStyle}>
+            Post in the most relevant forum or topic and keep discussions focused on the subject.
+          </span>
+        ),
+        disabled: true,
+      },
+      {
+        key: "4",
+        label: (
+          <span style={textStyle}>
+            Use a clear, descriptive title that tells people what you want to discuss or ask.
+          </span>
+        ),
+        disabled: true,
+      },
+    ],
+  },
+  {
+    key: "sub3",
+    label: "Post Useful Contributions",
+    icon: <BulbOutlined />,
+    children: [
+      {
+        key: "5",
+        label: (
+          <span style={textStyle}>
+            Add context, examples, or details that help others understand and contribute to the discussion.
+          </span>
+        ),
+        disabled: true,
+      },
+      {
+        key: "6",
+        label: (
+          <span style={textStyle}>
+            Search before posting to avoid duplicate threads, and link to related discussions when useful.
+          </span>
+        ),
+        disabled: true,
+      },
+    ],
+  },
+  {
+    key: "sub4",
+    label: "Share Accurate Information",
+    icon: <SafetyOutlined />,
+    children: [
+      {
+        key: "7",
+        label: (
+          <span style={textStyle}>
+            Do not knowingly spread misinformation, impersonate others, or present opinions as verified facts.
+          </span>
+        ),
+        disabled: true,
+      },
+      {
+        key: "8",
+        label: (
+          <span style={textStyle}>
+            Credit reliable sources and original creators when sharing information or other people's work.
+          </span>
+        ),
+        disabled: true,
+      },
+    ],
+  },
+  {
+    key: "sub5",
+    label: "Protect Privacy & Safety",
+    icon: <WarningOutlined />,
+    children: [
+      {
+        key: "9",
+        label: (
+          <span style={textStyle}>
+            Never publish private addresses, phone numbers, private conversations, confidential records, or identifying details without consent.
+          </span>
+        ),
+        disabled: true,
+      },
+      {
+        key: "10",
+        label: (
+          <span style={textStyle}>
+            Do not promote illegal activity, dangerous behavior, scams, or content that may harm another person.
+          </span>
+        ),
+        disabled: true,
+      },
+    ],
+  },
+  {
+    key: "sub6",
+    label: "No Spam or Manipulation",
+    icon: <GlobalOutlined />,
+    children: [
+      {
+        key: "11",
+        label: (
+          <span style={textStyle}>
+            Do not repeatedly post the same content, use deceptive engagement tactics, or advertise unrelated products and services.
+          </span>
+        ),
+        disabled: true,
+      },
+      {
+        key: "12",
+        label: (
+          <span style={textStyle}>
+            Report rule violations and follow moderator decisions. Repeated or serious violations may lead to content removal or account restrictions.
           </span>
         ),
         disabled: true,

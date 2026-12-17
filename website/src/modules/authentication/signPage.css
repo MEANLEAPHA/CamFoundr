@@ -1,10 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Yeseva+One&display=swap');
 /* :root{
-    --background-color:#F3F3EC;
+    --background-color:#fffdf8;
     --primary-color:#fd7648;
     --secondary-color: rgba(107, 107, 107, 0.318);
     --font-color:rgb(0, 0, 0);
-    --back-con:rgb(245, 245, 245);
+    --back-con:#fffdf8;
     --primary-font:monospace;
 }
 .dark-theme{
@@ -24,7 +24,7 @@
     align-items: start;
     padding-top: 25px;
     position: relative;
-    background: #f6f3e9;
+    background: #fffdf8;
     background-image: url(../../assets//img/auth-bg-cdl.png);
     background-size: cover;
     background-repeat: no-repeat;
@@ -66,7 +66,7 @@ p{
     height: 100%;
     margin: 0;
     border-radius: 10px;
-    background: rgba(255, 255, 255, 0.55); 
+    background: rgba(255, 253, 248, 0.55); 
     backdrop-filter: blur(10px);
       padding-bottom: 0px;
     -webkit-backdrop-filter: blur(18px); 
@@ -178,7 +178,7 @@ color: rgb(0, 0, 0);
     padding: 0;
     border: 1px solid rgba(62, 62, 62, 0.6);
     border-radius: 10px;
-    background: rgba(255, 255, 255, 0.7);
+    background: rgba(255, 253, 248, 0.7);
     color: #111;
     font-size: 24px;
     font-weight: 600;
@@ -360,7 +360,7 @@ color: rgb(0, 0, 0);
    
     
     .div-oauth{
-        background-color:#f6f3e9d9;
+        background-color:#fffdf8d9;
         backdrop-filter: blur(10px);
         -webkit-backdrop-filter: blur(10px); /* Safari/WebKit */
     }

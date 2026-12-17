@@ -1,0 +1,113 @@
+.rule-accordion {
+  width: 100%;
+  min-width: 0;
+}
+
+.rule-accordion__list {
+  overflow: hidden;
+  border: 1px solid var(--secondary-color);
+  border-radius: 14px;
+  background: var(--back-con);
+}
+
+.rule-accordion__item {
+  border-bottom: 1px solid var(--secondary-color);
+}
+
+.rule-accordion__item:last-child {
+  border-bottom: 0;
+}
+
+.rule-accordion__summary {
+  min-height: 56px;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  color: var(--font-color);
+  cursor: pointer;
+  list-style: none;
+  font-size: 15px;
+  font-weight: 450;
+  user-select: none;
+}
+
+.rule-accordion__summary::-webkit-details-marker {
+  display: none;
+}
+
+.rule-accordion__summary::marker {
+  display: none;
+  content: "";
+}
+
+.rule-accordion__summary:hover {
+  background: color-mix(in srgb, var(--primary-color) 7%, transparent);
+}
+
+.rule-accordion__summary:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: -3px;
+}
+
+.rule-accordion__icon {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  color: var(--font-color);
+  opacity: 0.82;
+}
+
+.rule-accordion__icon .anticon {
+  font-size: 17px;
+}
+
+.rule-accordion__label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+
+.rule-accordion__chevron {
+  width: 18px;
+  height: 18px;
+  transition: transform 180ms ease;
+}
+
+.rule-accordion__item[open] .rule-accordion__chevron {
+  transform: rotate(180deg);
+}
+
+.rule-accordion__content {
+  display: grid;
+  gap: 16px;
+  padding: 4px 16px 18px 52px;
+  color: var(--font-color);
+  font-size: 14px;
+  line-height: 1.65;
+  opacity: 0.82;
+}
+
+.rule-accordion__rule {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+@media (max-width: 520px) {
+  .rule-accordion__summary {
+    min-height: 52px;
+    grid-template-columns: 22px minmax(0, 1fr) 18px;
+    gap: 9px;
+    padding: 9px 12px;
+    font-size: 14px;
+  }
+
+  .rule-accordion__content {
+    gap: 12px;
+    padding: 2px 12px 16px 43px;
+    font-size: 13px;
+  }
+}

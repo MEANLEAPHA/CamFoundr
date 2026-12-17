@@ -685,6 +685,16 @@ try {
   console.error(err.stack);
 }
 
+// newsletter subscriptions
+try {
+  const newsletterRoutes = require("./src/routes/newsletter/newsletterRoute");
+  app.use("/api", newsletterRoutes);
+  console.log("✅ newsletterRoutes mounted successfully");
+} catch (err) {
+  console.error("❌ Error loading newsletterRoutes:", err.message);
+  console.error(err.stack);
+}
+
 // AI question generation
 try {
   const questionGenerationRoutes = require("./src/routes/ai/questionGenerationRoute");

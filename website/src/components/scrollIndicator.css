@@ -1,0 +1,89 @@
+html {
+    scrollbar-gutter: stable;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+.scroll-track {
+    position: fixed;
+    top: 50%;
+    right: 12px;
+    z-index: 50;
+    width: 24px;
+    height: min(180px, 40vh);
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-50%);
+    transition: opacity 0.2s ease;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+}
+
+.scroll-track::before {
+    position: absolute;
+    top: 0;
+    right: 8px;
+    bottom: 0;
+    width: 8px;
+    border-radius: inherit;
+    background: rgba(71, 85, 105, 0.174);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    content: "";
+    pointer-events: none;
+}
+
+.scroll-thumb {
+    position: absolute;
+    top: 0;
+    right: 8px;
+    width: 8px;
+    min-height: 32px;
+    border-radius: inherit;
+    background: #ef4444;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.24);
+    will-change: transform;
+    cursor: grab;
+    transition: transform 80ms cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+}
+
+.scroll-track:hover .scroll-thumb {
+    background: #f87171;
+}
+
+.scroll-track.is-dragging .scroll-thumb {
+    transition: background 0.2s ease;
+}
+
+.scroll-track:active .scroll-thumb {
+    cursor: grabbing;
+}
+
+@media (hover: none) {
+    .scroll-track {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scroll-track,
+    .scroll-thumb {
+        transition: none;
+    }
+}
+
+
+@media (max-width:768px) {
+    .scroll-track {
+        right: 0px;
+    }
+}

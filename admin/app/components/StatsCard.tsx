@@ -1,49 +1,103 @@
 "use client";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export default function StatsCard({ title, value, icon: Icon, color, loading }: { title: string; value: number; icon: React.ComponentType<any>; color: string; loading?: boolean; }) {
-  const colors: Record<string, { bg: string; text: string; glow: string }> = {
-    indigo: { bg: "rgba(99,102,241,0.12)", text: "#818cf8", glow: "rgba(99,102,241,0.2)" },
-    blue: { bg: "rgba(59,130,246,0.12)", text: "#60a5fa", glow: "rgba(59,130,246,0.2)" },
-    amber: { bg: "rgba(245,158,11,0.12)", text: "#fbbf24", glow: "rgba(245,158,11,0.2)" },
-    purple: { bg: "rgba(168,85,247,0.12)", text: "#c084fc", glow: "rgba(168,85,247,0.2)" },
-    emerald: { bg: "rgba(16,185,129,0.12)", text: "#34d399", glow: "rgba(16,185,129,0.2)" },
-    red: { bg: "rgba(239,68,68,0.12)", text: "#f87171", glow: "rgba(239,68,68,0.2)" },
-  };
-  const c = colors[color] || colors.indigo;
+import { LucideIcon } from "lucide-react";
+
+interface StatsCardProps {
+  title: string;
+  value: number | string;
+  icon: LucideIcon;
+  color?: "gold" | "blue" | "emerald" | "purple" | "red";
+  subtitle?: string;
+  trend?: string;
+  loading?: boolean;
+}
+
+export default function StatsCard({
+  title,
+  value,
+  icon: Icon,
+  color = "gold",
+  subtitle,
+  trend,
+  loading,
+}: StatsCardProps) {
+  const colorStyles = {
+    gold: {
+      bg: "bg-amber-500/10",
+      text: "text-amber-400",
+      border: "border-amber-500/20",
+      glow: "hover:border-amber-500/40 hover:shadow-amber-500/5",
+    },
+    blue: {
+      bg: "bg-sky-500/10",
+      text: "text-sky-400",
+      border: "border-sky-500/20",
+      glow: "hover:border-sky-500/40 hover:shadow-sky-500/5",
+    },
+    emerald: {
+      bg: "bg-emerald-500/10",
+      text: "text-emerald-400",
+      border: "border-emerald-500/20",
+      glow: "hover:border-emerald-500/40 hover:shadow-emerald-500/5",
+    },
+    purple: {
+      bg: "bg-purple-500/10",
+      text: "text-purple-400",
+      border: "border-purple-500/20",
+      glow: "hover:border-purple-500/40 hover:shadow-purple-500/5",
+    },
+    red: {
+      bg: "bg-rose-500/10",
+      text: "text-rose-400",
+      border: "border-rose-500/20",
+      glow: "hover:border-rose-500/40 hover:shadow-rose-500/5",
+    },
+  }[color];
 
   if (loading) {
     return (
-      <div style={{
-        background: "rgba(15,23,42,0.7)", border: "1px solid rgba(255,255,255,0.06)",
-        borderRadius: "14px", padding: "20px",
-      }}>
-        <div style={{ height: "14px", width: "60%", background: "#1e293b", borderRadius: "6px", marginBottom: "12px", animation: "pulse 1.5s ease infinite" }} />
-        <div style={{ height: "28px", width: "40%", background: "#1e293b", borderRadius: "6px", animation: "pulse 1.5s ease infinite" }} />
-        <style>{`@keyframes pulse{0%,100%{opacity:0.5}50%{opacity:1}}`}</style>
+      <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 animate-pulse">
+        <div className="flex justify-between items-center mb-3">
+          <div className="h-4 w-24 bg-slate-800 rounded" />
+          <div className="h-8 w-8 bg-slate-800 rounded-xl" />
+        </div>
+        <div className="h-8 w-16 bg-slate-800 rounded mb-2" />
+        <div className="h-3 w-32 bg-slate-800/60 rounded" />
       </div>
     );
   }
 
   return (
-    <div style={{
-      background: "rgba(15,23,42,0.7)", border: "1px solid rgba(255,255,255,0.06)",
-      borderRadius: "14px", padding: "20px", display: "flex", flexDirection: "column", gap: "10px",
-      transition: "border-color 0.2s",
-      cursor: "default",
-    }}
-      onMouseEnter={e => (e.currentTarget.style.borderColor = c.glow)}
-      onMouseLeave={e => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.06)")}
+    <div
+      className={`bg-slate-900/60 border border-slate-800/80 rounded-2xl p-5 transition-all duration-200 hover:-translate-y-0.5 shadow-lg shadow-black/20 ${colorStyles.glow}`}
     >
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <p style={{ fontSize: "12px", fontWeight: 600, color: "#64748b", textTransform: "uppercase", letterSpacing: "0.05em" }}>{title}</p>
-        <div style={{ background: c.bg, padding: "8px", borderRadius: "10px" }}>
-          <Icon size={16} color={c.text} />
+      <div className="flex items-center justify-between mb-3">
+        <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+          {title}
+        </span>
+        <div
+          className={`w-9 h-9 rounded-xl flex items-center justify-center border ${colorStyles.bg} ${colorStyles.text} ${colorStyles.border}`}
+        >
+          <Icon size={18} />
         </div>
       </div>
-      <p style={{ fontSize: "28px", fontWeight: 800, color: "#f1f5f9", lineHeight: 1 }}>
-        {value.toLocaleString()}
-      </p>
+
+      <div className="flex items-baseline justify-between gap-2">
+        <div className="text-2xl font-black text-white tracking-tight font-mono">
+          {typeof value === "number" ? value.toLocaleString() : value}
+        </div>
+        {trend && (
+          <span className="text-[11px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+            {trend}
+          </span>
+        )}
+      </div>
+
+      {subtitle && (
+        <p className="text-xs text-slate-400 mt-1.5 flex items-center gap-1.5 truncate">
+          {subtitle}
+        </p>
+      )}
     </div>
   );
 }

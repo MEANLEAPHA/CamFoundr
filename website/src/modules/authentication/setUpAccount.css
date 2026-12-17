@@ -1,9 +1,9 @@
 :root {
-  --background-color:#F3F3EC;
+  --background-color:#fffdf8;
   --primary-color: #fd7648;
   --secondary-color: rgba(107, 107, 107, 0.318);
   --font-color: rgb(0, 0, 0);
-  --back-con: rgb(245, 245, 245);
+  --back-con: #fffdf8;
   --primary-font: monospace;
 }
 .dark-theme {
@@ -110,7 +110,7 @@ body {
   left: 50%;
   transform: translateX(-50%);
   margin-top: 8px;
-  background: white;
+  background: #fffdf8;
   border-radius: 12px;
   box-shadow: 0 4px 20px rgba(0,0,0,0.15);
   padding: 8px;
@@ -133,7 +133,7 @@ body {
 }
 
 .avatar-dropdown button:hover {
-  background: #f3f4f6;
+  background: #fffdf8;
 }
 .avatar-wrapper {
   position: relative;
@@ -145,7 +145,7 @@ body {
   width: 180px;
   height: 180px;
   border-radius: 50%;
-  background: white;
+  background: #fffdf8;
   border: 5px solid var(--secondary-color);
 }
 
@@ -298,7 +298,7 @@ body {
 }
 .save-avatar-btn {
  color: var(--primary-color);
-  background: white;
+  background: #fffdf8;
   border: 2px solid var(--primary-color);
 }
 .save-avatar-btn:hover{

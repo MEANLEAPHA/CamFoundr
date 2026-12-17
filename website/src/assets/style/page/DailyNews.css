@@ -1,9 +1,9 @@
 :root {
-  --background-color:#F3F3EC;
+  --background-color:#fffdf8;
   --primary-color: #fd7648;
   --secondary-color: rgba(107, 107, 107, 0.2);
   --font-color: rgb(0, 0, 0);
-  --back-con: rgb(245, 245, 245);
+  --back-con: #fffdf8;
 
   --card-shadow:
     0 10px 25px -5px rgba(0,0,0,0.08),
@@ -259,7 +259,7 @@ height: 190px ! important;
 .option-item {
   margin-bottom: 0.5rem;
 
-  background: rgba(255,255,255,0.14);
+  background: rgba(255,253,248,0.14);
 
   border-radius: 12px;
 

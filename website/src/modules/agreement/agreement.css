@@ -6,9 +6,9 @@
   --ua-copy: #62675f;
   --ua-muted: #92958d;
   --ua-line: rgba(39, 43, 36, 0.1);
-  --ua-surface: #fffefa;
-  --ua-surface-raised: #ffffff;
-  --ua-canvas: #f5f4ed;
+  --ua-surface: #fffdf8;
+  --ua-surface-raised: #fffdf8;
+  --ua-canvas: #fffdf8;
   --ua-shadow: 0 22px 65px rgba(48, 47, 37, 0.08);
 
   position: relative;
@@ -335,9 +335,7 @@
   overflow: hidden;
   border: 1px solid rgba(240, 107, 69, 0.18);
   border-radius: 26px;
-  background:
-    radial-gradient(ellipse at 86% 20%, rgba(255, 220, 159, 0.72), transparent 17rem),
-    linear-gradient(125deg, #fff4e8 0%, #fffaf1 48%, #f8efe2 100%);
+  background: #fffdf8;
   animation: ua-rise-in 650ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
 
@@ -536,7 +534,7 @@
   min-height: 65px;
   padding: 10px clamp(23px, 4vw, 42px);
   border-top: 1px solid rgba(112, 90, 67, 0.12);
-  background: rgba(255, 255, 255, 0.36);
+  background: rgba(255, 253, 248, 0.36);
   backdrop-filter: blur(12px);
 }
 

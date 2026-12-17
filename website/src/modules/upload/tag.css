@@ -1,13 +1,13 @@
 :root{
     /* --background-color:white; */
-    --background-color:#F3F3EC;
+    --background-color:#fffdf8;
     --primary-color:#fd7648;
     /* --secondary-color: gainsboro; */
      --secondary-color: rgba(107, 107, 107, 0.318);
     /* --font-color:rgb(65, 65, 65); */
     --font-color:rgb(0, 0, 0);
 
-    --back-con:rgba(255, 255, 255, 0.6);
+    --back-con:rgba(255, 253, 248, 0.6);
     --primary-font:monospace;
 }
 .dark-theme{
@@ -24,7 +24,7 @@
   height: auto;
   margin-top: 0px;
   padding-bottom: 5px;
-  background-color:rgba(255, 255, 255, 0.6);
+  background-color:rgba(255, 253, 248, 0.6);
   border: 1px solid var(--secondary-color);
   border-radius: 10px;
   padding: 20px;

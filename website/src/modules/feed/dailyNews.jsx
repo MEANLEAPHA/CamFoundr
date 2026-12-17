@@ -494,12 +494,11 @@ export default function DailyNews() {
   return (
     <div className="daily-container">
 
-      <div className="daily-header">
+      {/* <div className="daily-header">
 
         <div>
           <h2>Daily Inspiration</h2>
-
-          <p className="header-sub">
+      <p className="header-sub">
             Your brain deserves premium content
           </p>
         </div>
@@ -514,10 +513,8 @@ export default function DailyNews() {
           {isLoading ? "Refreshing..." : "Get new"}
         </button>
 
-      </div>
-
-
-
+      </div> */}
+      
       <div className="story-cards-wrapper">
         <div className="story-cards">
           {cards}

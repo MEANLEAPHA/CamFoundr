@@ -217,7 +217,7 @@ export function SearchBar (){
         </div>
             </div>
       )}
-      <button className='search-button' onClick={() => runSearch(query)} >
+      <button className='search-button' type="button" aria-label="Search" onClick={() => runSearch(query)} >
         <FontAwesomeIcon icon={faMagnifyingGlass} className="search-icon" />
       </button>
     </div>
@@ -407,7 +407,7 @@ export function SearchBars (){
             </div>
       )}
       </div>
-      <button className='search-button' onClick={() => runSearch(query)} >
+      <button className='search-button' type="button" aria-label="Search" onClick={() => runSearch(query)} >
         <FontAwesomeIcon icon={faMagnifyingGlass} className="search-icon" />
       </button>
     </div>

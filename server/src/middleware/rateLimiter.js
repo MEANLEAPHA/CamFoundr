@@ -18,6 +18,14 @@ const registerLimiter = rateLimiter({
   message: { message: "Too many registration attempts, please try again later." }
 });
 
+const newsletterLimiter = rateLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 5,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { message: "Too many newsletter signup attempts, please try again later." }
+});
+
 // Two layers on login: per-IP AND per-account, so an attacker can't get around
 // the IP limit by rotating proxies while still hammering one victim's email.
 const loginIpLimiter = rateLimiter({
@@ -175,6 +183,7 @@ const aiGenerationLimiter = rateLimiter({
 
 module.exports = {
   registerLimiter,
+  newsletterLimiter,
   loginIpLimiter,
   loginAccountLimiter,
   verifyLimiter,

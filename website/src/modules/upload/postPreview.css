@@ -1,13 +1,13 @@
 :root{
     /* --background-color:white; */
-     --background-color:#F3F3EC;
+     --background-color:#fffdf8;
     --primary-color:#fd7648;
     /* --secondary-color: gainsboro; */
      --secondary-color: rgba(107, 107, 107, 0.318);
     /* --font-color:rgb(65, 65, 65); */
     --font-color:rgb(0, 0, 0);
 
-    --back-con:rgb(245, 245, 245);
+    --back-con:#fffdf8;
     --primary-font:monospace;
     --link-color: #1a0dab;
 }
@@ -526,7 +526,7 @@ border-left: 3px solid #fd7648;
   height: 150px !important;
   border-radius: 8px;
   display: block !important;
-  background-color: #e0e0e0;
+  background-color: #fffdf8;
   display: flex !important;
   justify-content: center !important;
   align-items: center !important;
@@ -748,7 +748,7 @@ padding:6px 12px;
   border-radius:999px;
   font-size:.72rem;
   font-weight:600;
-  background:rgba(255,255,255,.06);
+  background:rgba(255,253,248,.06);
   color:white;
  background-color: rgb(105, 227, 68);
  opacity: 0.9;
@@ -758,7 +758,7 @@ padding:6px 12px;
   border-radius:999px;
   font-size:.72rem;
   font-weight:600;
-  background:rgba(255,255,255,.06);
+  background:rgba(255,253,248,.06);
   color:white;
  background-color: #ff9800;
  opacity: 0.9;
@@ -850,7 +850,7 @@ OPTION CHIP
   padding:10px;
   border-radius:16px;
   background:
-    rgba(255,255,255,.04);
+    rgba(255,253,248,.04);
   border:
     1px solid var(--secondary-color);
   min-height:40px;
@@ -869,7 +869,7 @@ OPTION CHIP
 
 .question-preview-card:hover .option-chip{
   background:
-    rgba(255,255,255,.06);
+    rgba(255,253,248,.06);
 }
 
 .option-chip:hover{
@@ -994,7 +994,7 @@ RANGE
   height: 6px;
   border-radius: 999px;
 
-  background: #dbe3ee;
+  background: #fffdf8;
 }
 
 /* hide native thumb visually */

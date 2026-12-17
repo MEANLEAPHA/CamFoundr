@@ -1,5 +1,5 @@
-import { useState, useEffect, useRef, useLayoutEffect } from 'react';
-import { useNavigate, useOutletContext } from 'react-router-dom';
+import { useState, useEffect, useRef, useLayoutEffect, useCallback } from 'react';
+import { useLocation, useNavigate, useOutletContext } from 'react-router-dom';
 
 // antd
 import { List, Typography, Spin } from "antd";
@@ -12,9 +12,8 @@ import { faPen} from "@fortawesome/free-solid-svg-icons";
 import { faMessage, faCircle } from "@fortawesome/free-regular-svg-icons";
 
 // lucide
-import { Heart, Bookmark } from "lucide-react";
+import { Heart, Bookmark, ImagePlus, MessageSquareText, Lightbulb } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import "./feed.css";
 
 // util
 import { MediaPreview } from "../../util/mediaUploader";
@@ -25,6 +24,7 @@ import parseJSON from '../../util/parseJson';
 import DotDropDown from "../../util/dotDropDown";
 import { useUserRanking } from "../../util/useUserRanking";
 import RankBadge from "../../components/rankBadge";
+import DailyNews from './dailyNews';
 
 // style
 import "./feed.css";
@@ -36,20 +36,26 @@ import nahIdeaAuth from "../../assets/img/nahIdeaAuth.png";
 
 // data
 import { iconOptions } from "../../data/post_type_data";
+import { mockFeedPosts } from "./mockFeedData";
 import Rule from '../../util/rule';
 import MatchingFlow from "../upload/questionType/MatchingFlow";
 
 // api 
-import api from "../../api/axiosInstance";
+import api from "../../api/axiosInstance"
+
+const POSTS_PER_PAGE = 6;
 
 export default function Feed() {
 
   const navigate = useNavigate();
-  const { onlineUsers } = useOutletContext();
+  const { search } = useLocation();
+  const isMockMode = new URLSearchParams(search).get("mock") === "1";
+  const { onlineUsers, user } = useOutletContext();
   
 
   // posts
   const [posts, setPosts] = useState([]);
+  const [displayCount, setDisplayCount] = useState(POSTS_PER_PAGE);
   const [likingPosts, setLikingPosts] = useState(new Set());
   const [favoritingPosts, setFavoritingPosts] = useState(new Set());
 
@@ -63,7 +69,6 @@ export default function Feed() {
   const [hasMore, setHasMore] = useState(true);
   
   const [initialLoadDone, setInitialLoadDone] = useState(false);
-  const [isRestoringScroll, setIsRestoringScroll] = useState(false);
 
   // Refs for latest values
   const hasRestoredScroll = useRef(false);
@@ -71,9 +76,48 @@ export default function Feed() {
   const postsRef = useRef(posts);
   const hasMoreRef = useRef(hasMore);
   const isNavigating = useRef(false);
+  const lastLoadedModeRef = useRef(null);
 
   const scrollYRef = useRef(0);
   const fetchingRef = useRef(false);
+
+  const fetchPosts = useCallback(async (nextPage = 1) => {
+    if (fetchingRef.current) return;
+
+    fetchingRef.current = true;
+
+    try {
+      setFetching(true);
+      setLoading(true);
+
+      let newPosts;
+      if (isMockMode) {
+        const start = (nextPage - 1) * 25;
+        newPosts = mockFeedPosts.slice(start, start + 25);
+      } else {
+        const res = await api.get(`/api/all-posts?page=${nextPage}`);
+        newPosts = res.data?.data;
+      }
+
+      if (!Array.isArray(newPosts)) {
+        throw new Error("Bad response");
+      }
+
+      if (newPosts.length < 25) {
+        setHasMore(false);
+      }
+
+      setPosts((prev) => isMockMode ? [...mockFeedPosts] : [...prev, ...newPosts]);
+      setError(null);
+    } catch (error) {
+      setError("Failed to load post");
+      console.error("Fetch error:", error);
+    } finally {
+      fetchingRef.current = false;
+      setLoading(false);
+      setFetching(false);
+    }
+  }, [isMockMode]);
 
   // Update refs when state changes
   useEffect(() => {
@@ -90,12 +134,31 @@ export default function Feed() {
 
   // INITIAL LOAD
   useEffect(() => {
+    if (lastLoadedModeRef.current === isMockMode) return;
+    const hasLoadedBefore = lastLoadedModeRef.current !== null;
+    lastLoadedModeRef.current = isMockMode;
+
+    if (hasLoadedBefore) {
+      setPosts([]);
+      setPage(1);
+      setHasMore(true);
+      setDisplayCount(POSTS_PER_PAGE);
+      pageRef.current = 1;
+      hasMoreRef.current = true;
+      hasRestoredScroll.current = false;
+    }
+
     const saved = getScroll("home"); 
     const loadInitial = async () => {
       try {
         setLoading(true);
 
-        if (saved.page <= 1) {
+        if (isMockMode) {
+          setPosts(mockFeedPosts);
+          setHasMore(false);
+          setError(null);
+          setPage(1);
+        } else if (saved.page <= 1) {
           await fetchPosts(1);
           setPage(1);
         } else {
@@ -115,7 +178,7 @@ export default function Feed() {
     };
 
     loadInitial();
-  }, []);
+  }, [fetchPosts, isMockMode]);
 
   useEffect(() => {
     scrollYRef.current = window.scrollY;
@@ -144,13 +207,11 @@ export default function Feed() {
             setTimeout(() => attemptScroll(attempts + 1), 100);
           } else {
             hasRestoredScroll.current = true;
-            setIsRestoringScroll(false);
             console.log('Scroll restored to:', window.scrollY);
           }
         });
       };
 
-      setIsRestoringScroll(true);
       attemptScroll(0);
     }
   }, [initialLoadDone, posts.length]);
@@ -234,66 +295,21 @@ export default function Feed() {
     };
   }, []); 
 
-  // SCROLL LISTENER for infinite scroll
-  useEffect(() => {
-    if (!initialLoadDone || isRestoringScroll) return;
+  const handleShowMore = () => {
+    if (isMockMode) {
+      setDisplayCount((count) => Math.min(count + POSTS_PER_PAGE, visiblePosts.length));
+      return;
+    }
 
-    const handleScroll = () => {
-      if (
-        window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 200 &&
-        !loading &&
-        !fetching &&
-        hasMore
-      ) {
-        const next = pageRef.current + 1;
-        setPage(next);
-        fetchPosts(next);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [loading, fetching, hasMore, initialLoadDone, isRestoringScroll]);
-
-  // FETCH POSTS - improved version
-  const fetchPosts = async (nextPage = 1) => {
     if (fetchingRef.current) return;
-
-    fetchingRef.current = true;
-
-    try {
-      setFetching(true);
-      setLoading(true);
-
-      const res = await api.get(
-        `/api/all-posts?page=${nextPage}`
-      );
-
-      const payload = res.data;
-      const newPosts = payload.data;
-
-      if (!payload || !Array.isArray(newPosts)) {
-        throw new Error("Bad response");
-      }
-
-      if (newPosts.length < 25) {
-        setHasMore(false);
-      }
-
-      setPosts((prev) => [...prev, ...newPosts]);
-      setError(null); 
-    } catch (error) {
-      setError("Failed to load post");
-      console.error('Fetch error:', error);
-    } finally {
-  fetchingRef.current = false;
-  setLoading(false);
-  setFetching(false);
-}
+    const nextPage = pageRef.current + 1;
+    pageRef.current = nextPage;
+    setPage(nextPage);
+    fetchPosts(nextPage);
   };
 
   const openPost = (post) => {
+      if (isMockMode) return;
       saveScroll("home", { y: window.scrollY, page: pageRef.current });
 
       const HisData = {
@@ -322,6 +338,7 @@ export default function Feed() {
     };
 
      const openPostByComment = (post) => {
+      if (isMockMode) return;
       saveScroll("home", { y: window.scrollY, page: pageRef.current });
 
       const HisData = {
@@ -358,7 +375,7 @@ export default function Feed() {
       case "content":
         return (
           <>
-                <div className='post-caption' onClick={ () => { openPost(post) }}>
+                <div className='post-caption' onClick={isMockMode ? undefined : () => openPost(post)} style={{ cursor: isMockMode ? "default" : "pointer" }}>
                     <p>{data.title}</p>
                 </div>
               <div  className='post-thumbnail'>         
@@ -370,7 +387,7 @@ export default function Feed() {
       case "confession":
         return (
           <>
-              <div className='post-caption' onClick={ () => { openPost(post) }}>
+              <div className='post-caption' onClick={isMockMode ? undefined : () => openPost(post)} style={{ cursor: isMockMode ? "default" : "pointer" }}>
                     <p>{data.title}</p>
               </div>     
               {
@@ -387,14 +404,15 @@ export default function Feed() {
       case "question":
         return (
           <>
-                 <div className='post-caption' onClick={ () => { openPost(post) }}>
+                 <div className='post-caption' onClick={isMockMode ? undefined : () => openPost(post)} style={{ cursor: isMockMode ? "default" : "pointer" }}>
                   <p>{data.title}</p>
                 </div>
                  <div className="post-question-answer-preview"
-                  onClick={(e) =>{ 
+                  onClick={isMockMode ? undefined : (e) => {
                     e.stopPropagation(); 
-                    navigate(`/answer/${post?.id}/${post?.data?.id}/${post?.data?.question_type}`)}}
-                  style={{cursor: "pointer"}}>
+                    navigate(`/answer/${post?.id}/${post?.data?.id}/${post?.data?.question_type}`);
+                  }}
+                  style={{cursor: isMockMode ? "default" : "pointer"}}>
 
                       {data.question_type === "closedend" && (
 
@@ -541,9 +559,9 @@ setLikingPosts(prev => new Set(prev).add(postId));
   );
 
   try {
-   await api.post(
-      `/api/posts/${postId}/${ownerId}/like`, {}
-    );
+   if (!isMockMode) {
+     await api.post(`/api/posts/${postId}/${ownerId}/like`, {});
+   }
   } catch (err) {
 
     // rollback on fail
@@ -592,7 +610,9 @@ const handleFavorite = async (postId) => {
   );
 
   try {
-    await api.post( `/api/posts/${postId}/favorite`, {})
+    if (!isMockMode) {
+      await api.post(`/api/posts/${postId}/favorite`, {});
+    }
   } catch (err) {
 
     // rollback
@@ -624,10 +644,60 @@ const handleFavorite = async (postId) => {
   }
 };
 
+const visiblePosts = isMockMode
+  ? [...new Map(posts.map((post) => [post.id, post])).values()]
+  : posts;
+const displayedPosts = isMockMode ? visiblePosts.slice(0, displayCount) : visiblePosts;
+
   return (
     <div className='home-container'>
       <article id="feed-article">
-        {/* <DailyNews/> */}
+        <section className="feed-composer" aria-label="Create a post">
+          <button
+            type="button"
+            className="feed-composer__prompt"
+            onClick={() => navigate('/create/content')}
+          >
+            <img
+              className="feed-composer__avatar"
+              src={user?.avatar_url || nahIdeaAuth}
+              alt=""
+            />
+            <span>Share your story with the community</span>
+          </button>
+
+          <div className="feed-composer__actions">
+            <button
+              type="button"
+              className="feed-composer__action"
+              onClick={() => navigate('/create/content')}
+              title="Create a post with media"
+              aria-label="Create a post with media"
+            >
+              <ImagePlus aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className="feed-composer__action"
+              onClick={() => navigate('/create/confession')}
+              title="Share a confession"
+              aria-label="Share a confession"
+            >
+              <MessageSquareText aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className="feed-composer__action"
+              onClick={() => navigate('/create/question')}
+              title="Ask the community"
+              aria-label="Ask the community"
+            >
+              <Lightbulb aria-hidden="true" />
+            </button>
+          </div>
+        </section>
+
+        <DailyNews/>
   
             {error && posts.length === 0 ? (
                 <div className='error-container'><Spin style={{color: 'var(--primary-color'}}/> <br /><p>Opps! Failed to load</p></div>
@@ -635,8 +705,13 @@ const handleFavorite = async (postId) => {
                 <div className='error-container'><Spin style={{color: 'var(--primary-color'}}/> <br /><p>No posts found</p></div>
               ) : (
               <>
+                {/* {isMockMode && (
+                  <div className="feed-demo-banner" role="status">
+                    Demo preview: {visiblePosts.length} sample posts. Likes and bookmarks stay in this preview.
+                  </div>
+                )} */}
                 <List
-                  dataSource={posts}
+                  dataSource={displayedPosts}
                   renderItem={(post) => (
                     <List.Item key={post.id}>
                       <div className="posts" >
@@ -646,8 +721,8 @@ const handleFavorite = async (postId) => {
                           <div className='post-user-profile'>
 
                             <div id="author-pf-div" 
-                              style={{backgroundColor : post.is_anonymous === 1 ? post.anonymous_bg_color : "grey", cursor: post.is_anonymous === 1 ? 'none' : 'pointer'}}
-                              onClick={Number(post.is_anonymous) !== 1 ? () => {navigate('/accounts', {state: {userId: post.user_id}})} : null}
+                              style={{backgroundColor : post.is_anonymous === 1 ? post.anonymous_bg_color : "grey", cursor: isMockMode || post.is_anonymous === 1 ? 'default' : 'pointer'}}
+                              onClick={!isMockMode && Number(post.is_anonymous) !== 1 ? () => {navigate('/accounts', {state: {userId: post.user_id}})} : null}
                             >
                               <img 
                                 src={post.is_anonymous === 1 ? nahIdeaAuth : (post.avatar_url || "https://nahidea.picocolor.site/img/content/1781684371148-nahidea-favicon.webp")} id="author-pf"
@@ -657,11 +732,15 @@ const handleFavorite = async (postId) => {
                             <div className='user-post-info'>
                               <p className='post-username'>
                                 <span 
-                                  style={{cursor: post.is_anonymous === 1 ? 'none' : 'pointer'}}
-                                  onClick={Number(post.is_anonymous) !== 1 ? () => {navigate('/accounts', {state: {userId: post.user_id}})} : null}
+                                  style={{cursor: isMockMode || post.is_anonymous === 1 ? 'default' : 'pointer'}}
+                                  onClick={!isMockMode && Number(post.is_anonymous) !== 1 ? () => {navigate('/accounts', {state: {userId: post.user_id}})} : null}
                                 > 
                                   {post?.is_anonymous === 1 ? post?.anonymous_name : post?.username}
-                                  <PostAuthorBadge userId={post.user_id} isAnonymous={post.is_anonymous === 1} />
+                                  <PostAuthorBadge
+                                    userId={post.user_id}
+                                    isAnonymous={post.is_anonymous === 1}
+                                    isMockMode={isMockMode}
+                                  />
                                 </span>
                                 <div className='dot'></div>
                                 <div className='category-post-div'>
@@ -672,13 +751,15 @@ const handleFavorite = async (postId) => {
                             </div> 
                           </div>
 
-                          <DotDropDown 
-                            ownerId={post.user_id}
-                            post_type={post.post_type}
-                            post_id={post.id}
-                            text_body={post?.data?.text_body || ""}
-                            contentId={post?.data?.id || 1}
-                          />
+                          {!isMockMode && (
+                            <DotDropDown
+                              ownerId={post.user_id}
+                              post_type={post.post_type}
+                              post_id={post.id}
+                              text_body={post?.data?.text_body || ""}
+                              contentId={post?.data?.id || 1}
+                            />
+                          )}
 
                         </div>
 
@@ -784,8 +865,8 @@ const handleFavorite = async (postId) => {
                                         <span className="count-label"> Like</span>
                                       </p>
                              </button>
-                             {post.post_type === "question" && <button className='button-action-footer' type='button' onClick={() => navigate(`/answer/${post?.id}/${post?.data?.id}/${post?.data?.question_type}`)}><FontAwesomeIcon icon={faPen} className='button-action-footer-icon'/><p><span>{post.answers_count}</span><span className='count-label'> Answer</span></p></button>}
-                             <button className='button-action-footer' type='button' onClick={()=> openPostByComment(post)}><FontAwesomeIcon icon={faMessage} className='button-action-footer-icon' /><p><span>{post.comments_count}</span><span className='count-label'> Comment</span></p></button>
+                             {post.post_type === "question" && <button className='button-action-footer' type='button' disabled={isMockMode} onClick={() => navigate(`/answer/${post?.id}/${post?.data?.id}/${post?.data?.question_type}`)}><FontAwesomeIcon icon={faPen} className='button-action-footer-icon'/><p><span>{post.answers_count}</span><span className='count-label'> Answer</span></p></button>}
+                             <button className='button-action-footer' type='button' disabled={isMockMode} onClick={()=> openPostByComment(post)}><FontAwesomeIcon icon={faMessage} className='button-action-footer-icon' /><p><span>{post.comments_count}</span><span className='count-label'> Comment</span></p></button>
                             </div>
                             <div className='post-footer-right'>
                               <button
@@ -887,21 +968,33 @@ const handleFavorite = async (postId) => {
                                                 />
                                             {loading && <div className="nextPost-load-div"><Spin /></div>}
                                             {error && posts.length > 0 && <p className="inline-error">Couldn't load more — <button onClick={() => fetchPosts(pageRef.current)}>retry</button></p>}
+                                            {initialLoadDone && !loading && (isMockMode ? displayedPosts.length < visiblePosts.length : hasMore) && (
+                                              <div className="feed-show-more-container">
+                                                <button
+                                                  className="feed-show-more-button"
+                                                  type="button"
+                                                  onClick={handleShowMore}
+                                                  disabled={fetching}
+                                                >
+                                                  Show more
+                                                </button>
+                                              </div>
+                                            )}
                                           </>
                                         )}
       </article>
       <article id='his-article'>
         <RecentHistory />
         <MutualFriend onlineUsers={onlineUsers} />
-        <Rule />    
+        <Rule setRule="forum"/>    
       </article>
     </div>
   );
 };
-function PostAuthorBadge({ userId, isAnonymous }) {
-  const { badgeTier, loadings } = useUserRanking(isAnonymous ? null : userId);
+function PostAuthorBadge({ userId, isAnonymous, isMockMode = false }) {
+  const { badgeTier, loadings } = useUserRanking(isAnonymous || isMockMode ? null : userId);
 
-  if (isAnonymous || loadings || !badgeTier) return null;
+  if (isAnonymous || isMockMode || loadings || !badgeTier) return null;
 
   return <RankBadge rank={badgeTier} size="sm" />;
 }

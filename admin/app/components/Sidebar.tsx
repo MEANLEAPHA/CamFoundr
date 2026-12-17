@@ -1,12 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import {
-  LayoutDashboard, Users, FileText, BookOpen, Image,
-  Calendar, Flag, Shield, LogOut, ChevronLeft, ChevronRight,
+  LayoutDashboard,
+  Users,
+  FileText,
+  BookOpen,
+  Image as ImageIcon,
+  CalendarDays,
+  Flag,
+  Settings,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
-import { removeToken } from "../lib/auth";
 import { useState } from "react";
 
 interface NavItem {
@@ -15,138 +22,155 @@ interface NavItem {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   icon: React.ComponentType<any>;
   badge?: number;
+  highlightBadge?: boolean;
 }
 
 export default function Sidebar({ pendingBlogsCount = 0 }: { pendingBlogsCount?: number }) {
   const pathname = usePathname();
-  const router = useRouter();
   const [collapsed, setCollapsed] = useState(false);
 
   const navItems: NavItem[] = [
     { label: "Dashboard", href: "/", icon: LayoutDashboard },
-    { label: "Users", href: "/users", icon: Users },
-    { label: "Posts", href: "/posts", icon: FileText },
-    { label: "Blogs", href: "/blogs", icon: BookOpen, badge: pendingBlogsCount || undefined },
-    { label: "GIFs", href: "/gifs", icon: Image },
-    { label: "Events", href: "/events", icon: Calendar },
-    { label: "Reports", href: "/reports", icon: Flag },
+    { label: "User ", href: "/users", icon: Users },
+    { label: "Forum", href: "/forum", icon: FileText },
+    {
+      label: "Blog",
+      href: "/blogs",
+      icon: BookOpen,
+      badge: pendingBlogsCount || undefined,
+      highlightBadge: true,
+    },
+    { label: "GIF Library", href: "/gifs", icon: ImageIcon },
+    { label: "Event", href: "/events", icon: CalendarDays },
+    { label: "Reports & Feedbacks", href: "/reports", icon: Flag }
   ];
 
-  function handleLogout() {
-    removeToken();
-    router.push("/login");
-  }
-
-  const w = collapsed ? 72 : 240;
-
   return (
-    <aside style={{
-      width: `${w}px`, flexShrink: 0, display: "flex", flexDirection: "column",
-      height: "100vh", transition: "width 0.25s ease",
-      background: "rgba(6,10,20,0.98)", borderRight: "1px solid rgba(255,255,255,0.05)",
-    }}>
-      {/* Logo */}
-      <div style={{
-        display: "flex", alignItems: "center", gap: "12px",
-        padding: "18px 16px", borderBottom: "1px solid rgba(255,255,255,0.05)",
-      }}>
-        <div style={{
-          width: "34px", height: "34px", borderRadius: "10px", flexShrink: 0,
-          background: "linear-gradient(135deg,#4f46e5,#7c3aed)",
-          display: "flex", alignItems: "center", justifyContent: "center",
-          boxShadow: "0 0 16px rgba(99,102,241,0.35)",
-        }}>
-          <Shield size={16} color="white" />
-        </div>
-        {!collapsed && (
-          <div style={{ overflow: "hidden", flex: 1 }}>
-            <p style={{ fontSize: "13px", fontWeight: 700, color: "#f1f5f9", whiteSpace: "nowrap" }}>CamFoundr</p>
-            <p style={{ fontSize: "11px", color: "#475569", whiteSpace: "nowrap" }}>Admin Console</p>
+    <aside
+      className="flex flex-col h-screen shrink-0 transition-all duration-300 border-r border-slate-800/80"
+      style={{
+        width: collapsed ? "74px" : "260px",
+        background: "#0c1322",
+      }}
+    >
+      {/* Brand Header */}
+      <div className="flex items-center gap-3 px-4 py-4 border-b border-slate-800/80">
+        <Link href="/" className="flex items-center gap-2.5 min-w-0 text-decoration-none">
+          {/* CDL Logo Badge */}
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center shrink-0 shadow-lg shadow-amber-500/20 font-black text-slate-950 text-sm tracking-wider">
+            CDL
           </div>
-        )}
+          {!collapsed && (
+            <div className="overflow-hidden">
+              <div className="flex items-center gap-1.5">
+                <span className="text-sm font-black tracking-tight text-white font-mono">
+                  CamFoundr
+                </span>
+                <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30">
+                  Admin
+                </span>
+              </div>
+              <p className="text-[11px] text-slate-400 truncate">
+                Control Console
+              </p>
+            </div>
+          )}
+        </Link>
         <button
-          onClick={() => setCollapsed(v => !v)}
-          style={{
-            background: "none", border: "none", cursor: "pointer",
-            color: "#475569", padding: "4px", display: "flex", flexShrink: 0,
-            marginLeft: collapsed ? "auto" : undefined,
-          }}
-          onMouseEnter={e => (e.currentTarget.style.color = "#94a3b8")}
-          onMouseLeave={e => (e.currentTarget.style.color = "#475569")}
+          onClick={() => setCollapsed(!collapsed)}
+          className="ml-auto text-slate-400 hover:text-white p-1 rounded-md hover:bg-slate-800/60 transition-colors shrink-0"
+          title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
         >
-          {collapsed ? <ChevronRight size={15} /> : <ChevronLeft size={15} />}
+          {collapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
         </button>
       </div>
 
-      {/* Nav */}
-      <nav style={{ flex: 1, padding: "12px 8px", overflowY: "auto", display: "flex", flexDirection: "column", gap: "2px" }}>
+      {/* Navigation Links */}
+      <nav className="flex-1 px-2.5 py-3 overflow-y-auto space-y-1">
         {navItems.map((item) => {
-          const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+          const active =
+            item.href === "/"
+              ? pathname === "/"
+              : pathname.startsWith(item.href);
           const Icon = item.icon;
+
           return (
-            <Link key={item.href} href={item.href} style={{
-              display: "flex", alignItems: "center", gap: "12px",
-              padding: "10px 12px", borderRadius: "10px", textDecoration: "none",
-              background: active ? "rgba(99,102,241,0.15)" : "transparent",
-              color: active ? "#a5b4fc" : "#64748b",
-              transition: "all 0.15s",
-              position: "relative",
-            }}
-              onMouseEnter={e => { if (!active) (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.04)"; (e.currentTarget as HTMLElement).style.color = "#94a3b8"; }}
-              onMouseLeave={e => { if (!active) { (e.currentTarget as HTMLElement).style.background = "transparent"; (e.currentTarget as HTMLElement).style.color = "#64748b"; } }}
+            <Link
+              key={item.href}
+              href={item.href}
+              title={collapsed ? item.label : undefined}
+              className={`flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-150 group relative text-sm font-medium ${
+                active
+                  ? "bg-amber-500/15 text-amber-300 font-semibold border border-amber-500/30 shadow-sm shadow-amber-500/10"
+                  : "text-slate-300 hover:text-white hover:bg-slate-800/60"
+              }`}
             >
-              <Icon size={17} style={{ flexShrink: 0 }} />
+              {/* Active left indicator bar */}
+              {active && (
+                <span className="absolute left-0 top-2 bottom-2 w-1 bg-amber-400 rounded-r-full" />
+              )}
+              <Icon
+                size={18}
+                className={`shrink-0 transition-colors ${
+                  active ? "text-amber-400" : "text-slate-400 group-hover:text-slate-200"
+                }`}
+              />
               {!collapsed && (
                 <>
-                  <span style={{ fontSize: "13px", fontWeight: 500, flex: 1, whiteSpace: "nowrap" }}>{item.label}</span>
+                  <span className="truncate flex-1">{item.label}</span>
                   {item.badge !== undefined && item.badge > 0 && (
-                    <span style={{
-                      background: "#f59e0b", color: "#1c1917", borderRadius: "999px",
-                      padding: "1px 7px", fontSize: "11px", fontWeight: 700,
-                    }}>{item.badge}</span>
+                    <span
+                      className={`text-xs px-2 py-0.5 rounded-full font-bold ${
+                        item.highlightBadge
+                          ? "bg-amber-500 text-slate-950 animate-pulse"
+                          : "bg-slate-800 text-slate-300"
+                      }`}
+                    >
+                      {item.badge}
+                    </span>
                   )}
                 </>
               )}
               {collapsed && item.badge !== undefined && item.badge > 0 && (
-                <span style={{
-                  position: "absolute", top: "6px", right: "6px",
-                  width: "7px", height: "7px", borderRadius: "50%",
-                  background: "#f59e0b",
-                }} />
+                <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-amber-400 ring-2 ring-slate-950" />
               )}
             </Link>
           );
         })}
       </nav>
 
-      {/* Footer */}
-      <div style={{ borderTop: "1px solid rgba(255,255,255,0.05)", padding: "12px" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-          <div style={{
-            width: "32px", height: "32px", borderRadius: "50%", flexShrink: 0,
-            background: "linear-gradient(135deg,#4f46e5,#7c3aed)",
-            display: "flex", alignItems: "center", justifyContent: "center",
-          }}>
-            <span style={{ fontSize: "12px", fontWeight: 700, color: "white" }}>A</span>
+      {/* Quick Website Switcher Link */}
+      <div className="px-3 py-2 border-t border-slate-800/80">
+        <a
+          href="/settings"
+          target="_blank"
+          rel="noreferrer"
+          className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-slate-400 hover:text-amber-300 hover:bg-slate-800/50 transition-colors"
+        >
+          <Settings size={18} />
+          {!collapsed && <span>Settings</span>}
+        </a>
+      </div>
+
+      {/* Admin User Card */}
+      <div className="p-3 border-t border-slate-800/80 bg-slate-950/40">
+        <div className="flex items-center gap-3">
+          <div className="relative shrink-0">
+            <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-amber-600 to-amber-400 flex items-center justify-center font-bold text-slate-950 text-xs shadow-md">
+              AD
+            </div>
+            <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 border-2 border-slate-950 rounded-full" />
           </div>
           {!collapsed && (
-            <div style={{ flex: 1, overflow: "hidden" }}>
-              <p style={{ fontSize: "12px", fontWeight: 600, color: "#cbd5e1", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>Administrator</p>
-              <p style={{ fontSize: "11px", color: "#475569" }}>Super Admin</p>
+            <div className="flex-1 min-w-0">
+              <p className="text-xs font-semibold text-slate-100 truncate">
+                Admin Supervisor
+              </p>
+              <p className="text-[11px] text-amber-400 truncate">
+                admin@camfoundr.com
+              </p>
             </div>
           )}
-          <button
-            onClick={handleLogout}
-            title="Logout"
-            style={{
-              background: "none", border: "none", cursor: "pointer",
-              color: "#475569", padding: "4px", display: "flex",
-            }}
-            onMouseEnter={e => (e.currentTarget.style.color = "#f87171")}
-            onMouseLeave={e => (e.currentTarget.style.color = "#475569")}
-          >
-            <LogOut size={15} />
-          </button>
         </div>
       </div>
     </aside>

@@ -1,46 +1,137 @@
 @import "tailwindcss";
 
-@layer base {
-  :root {
-    --background: #090d16;
-    --foreground: #f1f5f9;
-  }
-
-  body {
-    background-color: #090d16;
-    color: #f1f5f9;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-  }
+:root {
+  --cdl-ink: #f8fafc;
+  --cdl-muted: #94a3b8;
+  --cdl-paper: #0f172a;
+  --cdl-soft: #1e293b;
+  --cdl-surface: rgba(30, 41, 59, 0.7);
+  --cdl-line: #334155;
+  --cdl-border: rgba(255, 255, 255, 0.08);
+  --cdl-red: #e06b70;
+  --cdl-gold: #f1ad20;
+  --cdl-gold-hover: #d99b1c;
+  --cdl-gold-soft: rgba(241, 173, 32, 0.15);
+  --cdl-gold-border: rgba(241, 173, 32, 0.35);
 }
 
-/* Custom modern scrollbar */
+body {
+  background-color: var(--cdl-paper);
+  color: var(--cdl-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbars to match CDL website */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: var(--cdl-paper);
 }
 ::-webkit-scrollbar-thumb {
   background: #334155;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: var(--cdl-gold);
 }
 
-/* Glassmorphism helpers */
-.glass-panel {
-  background: rgba(15, 23, 42, 0.75);
+/* CDL Card & Surface Styles */
+.cdl-card {
+  background: var(--cdl-surface);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--cdl-border);
+  border-radius: 14px;
 }
 
-.glass-panel-hover {
-  transition: all 0.2s ease-in-out;
+.cdl-card:hover {
+  border-color: rgba(241, 173, 32, 0.3);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-.glass-panel-hover:hover {
-  background: rgba(30, 41, 59, 0.85);
-  border-color: rgba(99, 102, 241, 0.4);
+
+/* CDL Gold Button */
+.cdl-btn-primary {
+  background: var(--cdl-gold);
+  color: #0f172a;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.cdl-btn-primary:hover {
+  background: var(--cdl-gold-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(241, 173, 32, 0.25);
+}
+
+/* CDL Secondary Button */
+.cdl-btn-secondary {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--cdl-ink);
+  border: 1px solid var(--cdl-border);
+  font-weight: 500;
+  border-radius: 10px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.cdl-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--cdl-line);
+}
+
+/* CDL Gold Badge */
+.cdl-badge-gold {
+  background: var(--cdl-gold-soft);
+  color: var(--cdl-gold);
+  border: 1px solid var(--cdl-gold-border);
+  padding: 2px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* CDL Red Badge */
+.cdl-badge-red {
+  background: rgba(224, 107, 112, 0.15);
+  color: var(--cdl-red);
+  border: 1px solid rgba(224, 107, 112, 0.3);
+  padding: 2px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* CDL Green Badge */
+.cdl-badge-green {
+  background: rgba(16, 185, 129, 0.15);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  padding: 2px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* CDL Logo Font */
+.cdl-logo-text {
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--cdl-red);
 }
