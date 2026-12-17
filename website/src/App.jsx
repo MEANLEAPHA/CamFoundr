@@ -18,7 +18,7 @@ import OAuthCallback from './modules/authentication/oAuthCallback';
 import Agreement from './modules/agreement/agreement';
 import Accessibility from './modules/accessibility/accessibility';
 import PrivacyPolicy from './modules/policy/privatePolicy';
-import Rule from './modules/rule/Rule';
+import Rule from './modules/rule/rule';
 import Question from './modules/upload/question';
 import Confession from './modules/upload/confession';
 import Content from './modules/upload/content';
