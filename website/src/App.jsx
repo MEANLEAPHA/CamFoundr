@@ -16,7 +16,7 @@ import { VerifyEmailForgetPassword } from './modules/authentication/verifyEmailF
 import { NewPassword } from './modules/authentication/newPassword';
 import OAuthCallback from './modules/authentication/oAuthCallback';
 import Agreement from './modules/agreement/agreement';
-import Accessibility from './modules/accessibility/Accessibility';
+import Accessibility from './modules/accessibility/accessibility';
 import PrivacyPolicy from './modules/policy/privatePolicy';
 import Rule from './modules/rule/Rule';
 import Question from './modules/upload/question';
@@ -42,7 +42,7 @@ import ReportUser from './modules/report/reportUser';
 import ReportComment from './modules/report/reportComment';
 import ReportHistory from './modules/report/reportHistory';
 import ReportConversation from './modules/report/reportConversation';
-import HallOfFame from './modules/halloffame/HallOfFame';
+import HallOfFame from './modules/halloffame/hallOfFame';
 import GifFeed from './modules/gif/gif';
 import FavoritesGif from './modules/gif/favorite';
 import SearchForm from './page/explore/searchForm';
