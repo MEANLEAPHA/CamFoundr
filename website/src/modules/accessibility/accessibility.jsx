@@ -14,7 +14,7 @@ import {
   Type,
   Volume2,
 } from "lucide-react";
-import "./Accessibility.css";
+import "./accessibility.css";
 
 const LIMITATIONS = [
   {
