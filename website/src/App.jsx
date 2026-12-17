@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 // Style
-import './assets/style/App.css';
+import './assets/style/app.css';
 import './assets/style/main.css';
 import './assets/style/section.css';
 
