@@ -1,8 +1,6 @@
 :root{
     /* Primary */
     --background-color:#fffdf8;
-
-
     --heading-text-color: #0F172A;
     --body-text-color: #334155;
     --link-text-color: #1A73E8;
@@ -21,11 +19,9 @@
 .dark-theme{
     /* Primary */
     --background-color:#0F172A;
-
     --heading-text-color: #FFFFFF;
     --body-text-color: #E2E8F0;
     --link-text-color: #1A73E8;
-
     --primary-color:#f1ad20;
     --secondary-color: rgba(220, 220, 220, 0.318);
     --font-color:rgb(255, 255, 255);
