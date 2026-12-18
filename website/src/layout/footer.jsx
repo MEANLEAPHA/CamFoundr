@@ -4,6 +4,7 @@ import { faLocationDot, faPaperPlane, faPhone, faEnvelope } from "@fortawesome/f
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Link } from "react-router-dom";
 import "./footer.css";
+import cdlLogo from '../assets/img/cdlLogo.png';
 
 const API_URL = import.meta.env.VITE_SERVER_URL;
 
@@ -50,9 +51,12 @@ export default function Footer() {
   return (
     <footer className="cdl-footer">
       <div className="cdl-footer__inner">
-        <div className="cdl-footer__top">
+        {/* <div className="cdl-footer__top">
           <span className="logo-font-main">CDL</span>
-        </div>
+        </div> */}
+         <div className="logo-div" style={{margin:0, padding:0,  marginBottom:'25px'}}>
+                  <img src={cdlLogo} className="logo-main"/>
+                </div>
 
         <div className="cdl-footer__main">
           <nav className="cdl-footer__column" aria-label="Explore">
@@ -201,10 +205,10 @@ export default function Footer() {
           <p>© {new Date().getFullYear()} Cambodian Debate League. All rights reserved.</p>
         </div>
       </div>
-
+{/* 
       <div className="cdl-footer__wordmark" aria-hidden="true">
         CambodianDebateLeague
-      </div>
+      </div> */}
     </footer>
   );
 }

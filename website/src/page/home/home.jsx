@@ -112,24 +112,24 @@ const missionSteps = [
 const roadmap = [
   {
     number: "01",
-    title: "Discover",
-    description: "Make debate easier to understand and invite more young people into the conversation.",
+    title: "Join Event",
+    description: "Step into accessible live sessions and workshops built to welcome first-time speakers.",
   },
   {
     number: "02",
-    title: "Practice",
-    description: "Create welcoming spaces to build research, reasoning, and public-speaking skills.",
+    title: "Debate Online",
+    description: "Test your arguments and sharpen your rebuttal skills with peers across the web.",
   },
   {
     number: "03",
-    title: "Connect",
-    description: "Bring young people together to exchange ideas, learn from one another, and grow.",
+    title: "Stay in one room",
+    description: "Gather in person to trade perspectives and tackle the issues that matter most.",
   },
   {
     number: "04",
-    title: "Lead",
-    description: "Support a new generation of thoughtful voices ready to contribute to their communities.",
-  },
+    title: "Grow idea",
+    description: "Build sharper reasoning through daily essays, stories, and fresh perspectives.",
+  }
 ];
 
 const articleStories = stories.filter((story) => !story.videoUrl).slice(0, 5);
@@ -348,7 +348,7 @@ export default function Home() {
       </div>
 
       {/* Article */}
-      <div className="cdl-articles" aria-labelledby="cdl-articles-title">
+      {/* <div className="cdl-articles" aria-labelledby="cdl-articles-title">
         <div
           className="cdl-articles__viewport"
           role="region"
@@ -379,7 +379,7 @@ export default function Home() {
             ))}
           </div>
         </div>
-      </div>
+      </div> */}
       
       {/* About us */}
       <div className="cdl-about cdl-section" id="about" aria-labelledby="about-title">
@@ -412,25 +412,33 @@ export default function Home() {
           </div>
       </div>
        
-
+      {/* mission */}
       <div className="cdl-home__inner">
+        
+        <section className="cdl-roadmap cdl-section" id="roadmap" aria-labelledby="roadmap-title" style={{borderTop:'none', paddingTop:'50px', paddingBottom:'50px'}}>
+          <div className="cdl-roadmap__heading">
+            <h2 id="roadmap-title">A movement grows<br />one voice at a time.</h2>
+          </div>
+          <ol className="cdl-roadmap__steps">
+            {roadmap.map((step) => (
+              <li className="cdl-roadmap-step" key={step.number}>
+                <span className="cdl-roadmap-step__number">{step.number}</span>
+                <div>
+                  <h3>{step.title}</h3>
+                  <p>{step.description}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
        
-
-        <section className="cdl-mission cdl-section" id="mission" aria-labelledby="mission-title">
-          <div className="cdl-section-heading">
-            <p className="cdl-eyebrow">Our mission</p>
-            <h2 id="mission-title">A better conversation starts with <span>all of us.</span></h2>
-          </div>
-          <div className="cdl-mission__body">
-            <p>
-              The Cambodian Debate League is a youth-led nonprofit working to promote thoughtful,
-              structured debate in Cambodia. We believe young people deserve the tools and the
-              space to question ideas, hear one another, and speak up with confidence.
-            </p>
-            <a className="cdl-inline-link" href="#focus">
-              What we stand for <ArrowRight aria-hidden="true" />
-            </a>
-          </div>
+       
+        <div className="cdl-sponsors__heading" style={{marginTop:'100px'}}>
+            <h2 id="cdl-sponsors-title">
+              Our mission
+            </h2>
+        </div>
+        <section className="cdl-mission cdl-section" id="mission" aria-labelledby="mission-title" style={{paddingTop:'5px', paddingBottom:'80px'}}>
           <div className="cdl-mission__timeline" aria-label="Our mission in action">
             {missionSteps.map((step) => (
               <article
@@ -448,7 +456,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="cdl-focus cdl-section" id="focus" aria-labelledby="focus-title">
+        {/* <section className="cdl-focus cdl-section" id="focus" aria-labelledby="focus-title">
           <div className="cdl-section-heading cdl-section-heading--center">
             <p className="cdl-eyebrow">03 / What we do</p>
             <h2 id="focus-title">Skills for a world that needs <span>good listeners.</span></h2>
@@ -469,33 +477,10 @@ export default function Home() {
               </article>
             ))}
           </div>
-        </section>
-
-        <section className="cdl-roadmap cdl-section" id="roadmap" aria-labelledby="roadmap-title">
-          <div className="cdl-roadmap__heading">
-            <p className="cdl-eyebrow">04 / The road ahead</p>
-            <h2 id="roadmap-title">A movement grows<br />one voice at a time.</h2>
-            <p>
-              Our roadmap is a shared direction: open the door to debate, make space to practice,
-              connect young people, and grow future leaders.
-            </p>
-          </div>
-          <ol className="cdl-roadmap__steps">
-            {roadmap.map((step) => (
-              <li className="cdl-roadmap-step" key={step.number}>
-                <span className="cdl-roadmap-step__number">{step.number}</span>
-                <div>
-                  <h3>{step.title}</h3>
-                  <p>{step.description}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-       
+        </section> */}
       </div>
-        <section className="cdl-sponsors" aria-labelledby="cdl-sponsors-title">
+
+      <section className="cdl-sponsors" aria-labelledby="cdl-sponsors-title">
         <div className="cdl-sponsors__heading">
           <h2 id="cdl-sponsors-title">
             Recognition &amp; <span>Trust</span>

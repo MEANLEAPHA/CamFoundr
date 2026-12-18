@@ -105,19 +105,13 @@
   gap: 6px;
 }
 
-.logo-font-main {
-  font-family: "Blinker", system-ui, -apple-system, sans-serif;
-  font-weight: 700;
-  font-size: 36px;
-  letter-spacing: -0.03em;
-  line-height: 1;
-  color: var(--cdl-red);
-  background: linear-gradient(135deg, #ff4d4f 0%, #dc2626 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  cursor: pointer;
-  display: inline-block;
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+.logo-main {
+  display: block;
+  height: clamp(32px, 5vw, 44px);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
 .logo-div:hover .logo-font-main {

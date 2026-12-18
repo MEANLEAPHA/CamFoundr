@@ -136,7 +136,7 @@ debate-minimap__preview-bar
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 3px 9px;
+  padding: 0;
   border-radius: 999px;
   font-size: 11px;
   font-weight: 700;
@@ -145,15 +145,11 @@ debate-minimap__preview-bar
 }
 
 .debate-status-badge.is-active {
-  background: var(--debate-pro-bg);
   color: var(--debate-pro-accent);
-  border: 1px solid var(--debate-pro-border);
 }
 
 .debate-status-badge.is-closed {
-  background: rgba(100, 116, 139, 0.14);
-  color: var(--debate-muted);
-  border: 1px solid var(--debate-border);
+  color: var(--debate-con-accent);
 }
 
 .debate-eyebrow-tag {
@@ -1112,6 +1108,8 @@ body.dark-theme .add-arg-btn.side-con {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  padding: 0;
+  
 }
 
 .debate-hub-card__date {
@@ -1176,7 +1174,7 @@ body.dark-theme .add-arg-btn.side-con {
   align-items: center;
   gap: 4px;
   font-weight: 700;
-  color: var(--debate-thesis-accent);
+
 }
 
 /* ==========================================================================

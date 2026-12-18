@@ -11,6 +11,7 @@ import {
   GitMerge,
   Flag,
   BookOpen,
+  EllipsisVertical,
 } from "lucide-react";
 
 export default function ArgumentActions({
@@ -64,8 +65,9 @@ export default function ArgumentActions({
         title="More actions"
         aria-label="Argument actions menu"
         aria-expanded={open}
+        style={{background:'none'}}
       >
-        <MoreHorizontal size={16} />
+        <EllipsisVertical size={16} />
       </button>
 
       {open && (

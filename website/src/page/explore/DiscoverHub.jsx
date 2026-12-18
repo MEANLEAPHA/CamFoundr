@@ -11,6 +11,7 @@ import {
   MessageSquareText,
   Rocket,
   Search,
+  Shapes,
   Swords,
   Trophy,
   UsersRound,
@@ -24,16 +25,15 @@ import { founders } from "../../modules/founder/founderData";
 import { startups } from "../../modules/startup/startupData";
 import "./discover.css";
 
-const categoryFilters = ["All", "Debates", "Mentors", "Teams", "Events", "Stories"];
 const shortcuts = [
-  { label: "Debates", target: "debates", icon: <Swords aria-hidden="true" /> },
-  { label: "Find a Team", target: "teams", icon: <UsersRound aria-hidden="true" /> },
-  { label: "Mentors", target: "mentors", icon: <GraduationCap aria-hidden="true" /> },
-  { label: "Forum", target: "forum", icon: <MessageSquareText aria-hidden="true" /> },
   { label: "Events", target: "events", icon: <CalendarDays aria-hidden="true" /> },
+  { label: "Debates", target: "debates", icon: <Swords aria-hidden="true" /> },
+  { label: "Forum", target: "forum", icon: <MessageSquareText aria-hidden="true" /> },
+  { label: "Team", target: "teams", icon: <UsersRound aria-hidden="true" /> },
+  { label: "Mentors", target: "mentors", icon: <GraduationCap aria-hidden="true" /> },
   { label: "Winners", target: "winners", icon: <Trophy aria-hidden="true" /> },
-  { label: "Stories", target: "stories", icon: <BookOpenText aria-hidden="true" /> },
-  { label: "Startups", target: "startups", icon: <Rocket aria-hidden="true" /> },
+  { label: "Blogs", target: "stories", icon: <BookOpenText aria-hidden="true" /> },
+  { label: "More", target: "More", icon: <Shapes aria-hidden="true" /> },
 ];
 
 export default function DiscoverHub() {
@@ -171,12 +171,8 @@ export default function DiscoverHub() {
     <main className="discover-hub">
       <div className="discover-hub__inner">
         <header className="discover-hero">
-          <p className="discover-eyebrow"><span aria-hidden="true" /> CamFoundr / Discover</p>
-          <h1>Discover fresh <span>perspectives.</span></h1>
-          <p className="discover-hero__intro">
-            Find people, ideas, and opportunities worth your next click.
-          </p>
-
+          <p style={{marginBottom: '25px', fontSize:'40px'}}>Discover fresh <span>perspectives.</span></p>
+          
           <label className="discover-search">
             <Search size={20} aria-hidden="true" />
             <span className="discover-visually-hidden">
@@ -194,20 +190,6 @@ export default function DiscoverHub() {
               </button>
             )}
           </label>
-
-          <div className="discover-filters" role="group" aria-label="Filter discovery content">
-            {categoryFilters.map((category) => (
-              <button
-                className={activeFilter === category ? "is-active" : ""}
-                type="button"
-                key={category}
-                aria-pressed={activeFilter === category}
-                onClick={() => setActiveFilter(category)}
-              >
-                {category}
-              </button>
-            ))}
-          </div>
         </header>
 
         <nav className="discover-shortcuts" aria-label="Jump to a discovery category">
@@ -222,11 +204,8 @@ export default function DiscoverHub() {
         {eventVisible || debateGuideVisible || visibleRankings.length > 0 || winnerFallbackVisible ? (
           <SectionRow
             id="featured"
-            eyebrow="A good place to start"
-            title="Featured & happening"
-            description="A quick look at what you can explore right now."
+            title="What's News"
             to="/event"
-            viewLabel="Explore events"
             featured
           >
             {eventVisible && (
@@ -274,11 +253,9 @@ export default function DiscoverHub() {
         {teamActionVisible || visibleFounders.length > 0 ? (
           <SectionRow
             id="teams"
-            eyebrow="People make the difference"
-            title="Find a team & mentors"
-            description="Meet potential collaborators and learn from community founders."
+            title="Team & Member"
             to="/teams"
-            viewLabel="Explore the community"
+            viewLabel="See all"
           >
             {teamActionVisible && (
               <ActionCard
@@ -310,11 +287,9 @@ export default function DiscoverHub() {
         {visibleDebates.length > 0 || visibleForumPosts.length > 0 || debateFallbackVisible || forumFallbackVisible || forumLoadingVisible ? (
           <SectionRow
             id="forum"
-            eyebrow="Join the conversation"
-            title="Active forum & debate topics"
-            description="Recent community questions and conversations."
+            title="Forum & Debate"
             to="/forum"
-            viewLabel="Visit the forum"
+            viewLabel="See all"
           >
             {visibleDebates.map((post) => (
               <ForumCard post={post} category="Debate" key={`debate-${post.id}`} />
@@ -362,11 +337,9 @@ export default function DiscoverHub() {
         {visibleRankings.length > 0 || winnerFallbackVisible || visibleStartups.length > 0 ? (
           <SectionRow
             id="winners"
-            eyebrow="Community spotlights"
-            title="Winners & startups"
-            description="Celebrate contributors and explore ventures built by the community."
+            title="Hall of Fame"
             to="/halloffame"
-            viewLabel="View Hall of Fame"
+            viewLabel="See all"
           >
             {visibleRankings.map((user) => (
               <WinnerCard user={user} key={user.userId} />
@@ -384,7 +357,7 @@ export default function DiscoverHub() {
                 to="/halloffame"
               />
             )}
-            {rankingResult.status === "ready" && rankings.length < 3 && winnerFallbackVisible && (
+            {/* {rankingResult.status === "ready" && rankings.length < 3 && winnerFallbackVisible && (
               <ActionCard
                 icon={<Trophy aria-hidden="true" />}
                 category="Winners"
@@ -394,18 +367,28 @@ export default function DiscoverHub() {
                 to="/halloffame"
               />
             )}
-            {visibleStartups.map((startup, index) => (
+            {teamActionVisible && (
+              <ActionCard
+                icon={<UsersRound aria-hidden="true" />}
+                category="Teams"
+                title="No open rosters yet"
+                description="Visit the team space to see what’s next or start a conversation about forming a team."
+                action="Explore teams"
+                to="/teams"
+              />
+            )} */}
+            {visibleFounders.map((founder, index) => (
               <Link
-                className="discover-card discover-startup-card"
-                key={startup.id}
-                id={index === 0 ? "startups" : undefined}
-                to={`/startups/${startup.slug}`}
+                className="discover-card discover-mentor-card"
+                key={founder.id}
+                id={index === 0 ? "mentors" : undefined}
+                to={`/founders/${founder.slug}`}
               >
-                <img src={startup.logo} alt="" loading="lazy" />
-                <span className="discover-card__tag">{startup.industry}</span>
-                <h3>{startup.name}</h3>
-                <p>{startup.description}</p>
-                <span className="discover-card__action">Explore startup <ArrowRight size={15} /></span>
+                <img src={founder.portrait} alt="" loading="lazy" />
+                <span className="discover-card__tag">Founder to learn from</span>
+                <h3>{founder.name}</h3>
+                <p>{founder.focus}</p>
+                <span className="discover-card__action">View profile <ArrowRight size={15} /></span>
               </Link>
             ))}
           </SectionRow>
@@ -414,11 +397,9 @@ export default function DiscoverHub() {
         {visibleStories.length > 0 && (
           <SectionRow
             id="stories"
-            eyebrow="Ideas from the community"
-            title="Latest stories"
-            description="Fresh perspectives, founder lessons, and useful ideas to take with you."
+            title="Latest blogs"
             to="/blog"
-            viewLabel="Read all stories"
+            viewLabel="See all"
           >
             {visibleStories.map((story) => (
               <Link
@@ -467,7 +448,7 @@ function SectionRow({ id, anchorIds = [], eyebrow, title, description, to, viewL
           <p className="discover-section__description">{description}</p>
         </div>
         <Link className="discover-view-all" to={to}>
-          {viewLabel} <ArrowRight size={15} aria-hidden="true" />
+          {viewLabel}
         </Link>
       </header>
       <div className="discover-carousel">
@@ -503,7 +484,7 @@ function ActionCard({ id, featured = false, icon, category, title, description, 
       to={to}
     >
       <span className="discover-action-card__icon">{icon}</span>
-      <span className="discover-card__tag">{category}</span>
+      {/* <span className="discover-card__tag">{category}</span> */}
       <h3>{title}</h3>
       <p>{description}</p>
       <span className="discover-card__action">{action} <ArrowRight size={15} aria-hidden="true" /></span>

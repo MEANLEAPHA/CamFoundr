@@ -12,6 +12,7 @@ import {
   RotateCcw,
   Sparkles,
   X,
+  ChevronRight,
 } from "lucide-react";
 
 import {
@@ -548,29 +549,8 @@ export function DebatePage() {
       <div className="debate-page-shell">
         <div className="debate-hub">
           <div className="debate-hub__hero">
-            <div>
-              <span className="debate-eyebrow-tag">CDL Arena • Structured Debates</span>
-              <h1>Explore Structured Discussions</h1>
-              <p>
-                Map complex topics into clear Pros and Cons, evaluate argument impact,
-                attach credible sources, and trace multi-level reasoning.
-              </p>
-            </div>
+            <h1>Explore Structured Discussions</h1>
             <div className="debate-hub__hero-actions">
-              {activePersona && (
-                <div className="hub-persona-badge">
-                  <img src={activePersona.avatar} alt={activePersona.name} />
-                  <span>Signed in as <b>{activePersona.name}</b></span>
-                </div>
-              )}
-              <button
-                type="button"
-                className="debate-btn-secondary"
-                onClick={handleResetMockData}
-              >
-                <RotateCcw size={15} />
-                <span>Reset Data</span>
-              </button>
               <button
                 type="button"
                 className="debate-btn-primary"
@@ -609,14 +589,6 @@ export function DebatePage() {
                   </div>
 
                   <h3>{deb.title}</h3>
-                  <p className="debate-hub-card__desc">{deb.description}</p>
-
-                  {thesis && (
-                    <div className="debate-hub-card__thesis">
-                      <span>Thesis:</span> {thesis.text}
-                    </div>
-                  )}
-
                   <div className="debate-hub-card__footer">
                     <div className="debate-hub-card__stats">
                       <span>
@@ -627,7 +599,7 @@ export function DebatePage() {
                       </span>
                     </div>
                     <span className="debate-hub-card__cta">
-                      Open Debate <ArrowRight size={14} />
+                      <ChevronRight size={14}/>
                     </span>
                   </div>
                 </article>

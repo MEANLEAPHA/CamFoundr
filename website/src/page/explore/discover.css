@@ -162,8 +162,6 @@
 }
 
 .discover-shortcuts {
-  border-bottom: 1px solid var(--discover-line);
-  border-top: 1px solid var(--discover-line);
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
   margin-top: clamp(28px, 4vw, 42px);
@@ -198,10 +196,10 @@
   border-radius: 15px;
   color: var(--discover-coral);
   display: flex;
-  height: 48px;
+  height: 60px;
   justify-content: center;
   transition: background 150ms ease, border-color 150ms ease;
-  width: 48px;
+  width: 60px;
 }
 
 .discover-shortcuts a:hover > span:first-child {

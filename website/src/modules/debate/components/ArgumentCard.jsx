@@ -77,15 +77,15 @@ export default function ArgumentCard({
       <div className="argument-card__top">
         <div className="argument-card__author">
           {author && (
-            <>
-              <img src={author.avatar} alt={author.name} className="argument-card__avatar" />
-              <div className="argument-card__author-meta">
-                <span className="argument-card__username">{author.name}</span>
-                <span className="argument-card__time">
-                  {formatRelativeTime(argument.createdAt)}
-                </span>
+           
+              <div className="focused-author">
+                <img src={author.avatar} alt={author.name} className="argument-card__avatar"/>
+                <div >
+                  <p className="focused-author__name" style={{margin:0, fontSize:'13px'}}>{author.name}</p>
+                  <span className="focused-author__date" style={{marginTop:'5px', fontSize:'11px'}}>{formatRelativeTime(argument.createdAt)}</span>
+                </div>
               </div>
-            </>
+       
           )}
         </div>
 

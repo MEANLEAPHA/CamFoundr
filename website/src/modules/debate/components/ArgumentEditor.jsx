@@ -71,7 +71,7 @@ export default function ArgumentEditor({
       onSubmit={handleFormSubmit}
       onClick={(e) => e.stopPropagation()}
     >
-      <div className="argument-editor__header">
+      {/* <div className="argument-editor__header">
         <div className="argument-editor__title">
           <span className={`editor-side-tag side-${side}`}>
             {isEdit
@@ -93,7 +93,7 @@ export default function ArgumentEditor({
         >
           <X size={16} />
         </button>
-      </div>
+      </div> */}
 
       {error && (
         <div className="argument-editor__error" role="alert">
@@ -180,8 +180,8 @@ export default function ArgumentEditor({
           className={`debate-btn-primary side-${side}`}
           disabled={submitting}
         >
-          {isEdit ? <Save size={15} /> : <PlusCircle size={15} />}
-          <span>{isEdit ? "Save Changes" : `Add ${isPro ? "Pro" : "Con"}`}</span>
+          {/* {isEdit ? <Save size={15} /> : <PlusCircle size={15} />} */}
+          <span>{isEdit ? "Save" : 'Add'}</span>
         </button>
       </div>
     </form>

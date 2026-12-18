@@ -5,6 +5,7 @@ import { useNotifications } from "../context/notificationContext";
 import "../assets/style/header.css";
 import { useAuth } from '../context/authContext';
 import { SearchBar } from "../components/searchBar";
+import cdlLogo from '../assets/img/cdlLogo.png';
 import {
   Bell,
   Lightbulb,
@@ -110,7 +111,7 @@ const Header = ({ onToggleTheme, currentTheme }) => {
       {/* LEFT: CDL Logo */}
       <div className="header-left header-children" onClick={() => navigate('/')}>
         <div className="logo-div">
-          <span className="logo-font-main">CDL</span>
+          <img src={cdlLogo} className="logo-main"/>
         </div>
       </div>
 
